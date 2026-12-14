@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversion multilingue • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/arabe.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+<script src="js/copyres.js"></script>
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Conversion en alphabet latin" data-title-en="Script ↔ Latin Converter" data-crumb-fr="conversion" data-crumb-en="conversion"></header>
+
+<main class="page-wrap">
+  <div class="akuma-card">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.75rem;">
+      <p style="margin:0;" data-fr="Choisissez une langue ou un système d'écriture :" data-en="Choose a language or writing system:">Choisissez une langue ou un système d'écriture :</p>
+      <select id="conv-lang" class="bf"></select>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
+      <div>
+        <label for="bar1"><strong id="label-src">Arabe</strong></label>
+        <textarea id="bar1" rows="5" class="cadr" style="width:100%; margin-top:0.35rem;"></textarea>
+        <div style="margin-top:0.4rem;">
+          <input type="button" class="bf" onclick="copy1()" data-i18n="copy" value="copier">
+        </div>
+      </div>
+      <div>
+        <label for="bar2"><strong id="label-dst">Latin</strong></label>
+        <textarea id="bar2" rows="5" class="cadr" style="width:100%; direction:ltr; font-family:'Noto Sans', Verdana, Arial; margin-top:0.35rem;"></textarea>
+        <div style="margin-top:0.4rem;">
+          <input type="button" class="bf" onclick="copy2()" data-i18n="copy" value="copier">
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:0.75rem;">
+      <button type="button" class="bf" onclick="reset_cnv()" data-fr="tout effacer" data-en="clear all">tout effacer</button>
+      <div id="copymes" data-i18n="copiedMsg">&#x2705; copié dans le presse-papier&#x202F;!</div>
+    </div>
+  </div>
+</main>
+
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script>
+(function () {
+  const TABLES = {
+    arabe: {
+      name: 'Arabe ↔ Latin', srcLabel: 'Arabe', dstLabel: 'Latin', rtl: true,
+      toLat: [
+        ['لا','lā'],['آ','ā'],['أ','ʾa'],['إ','ʾi'],['ؤ','ʾ'],['ئ','ʾ'],['ء','ʾ'],
+        ['ا','a'],['ب','b'],['ت','t'],['ث','ṯ'],['ج','ǧ'],['ح','ḥ'],['خ','ḫ'],
+        ['د','d'],['ذ','ḏ'],['ر','r'],['ز','z'],['س','s'],['ش','š'],['ص','ṣ'],
+        ['ض','ḍ'],['ط','ṭ'],['ظ','ẓ'],['ع','ʿ'],['غ','ġ'],['ف','f'],['ق','q'],
+        ['ك','k'],['ل','l'],['م','m'],['ن','n'],['ه','h'],['ة','ẗ'],['و','w'],
+        ['ي','y'],['ى','ā'],['َ','a'],['ِ','i'],['ُ','u'],['ً','an'],['ٍ','in'],
+        ['ٌ','un'],['ْ',''],['،',','],['؛',';'],['؟','?']
+      ],
+      toSrc: [
+        ['lā','لا'],['ā','ا'],['ī','ي'],['ū','و'],['th','ث'],['kh','خ'],['dh','ذ'],['sh','ش'],['gh','غ'],
+        ['ṯ','ث'],['ḫ','خ'],['ẖ','خ'],['ḏ','ذ'],['š','ش'],['ǧ','ج'],['ġ','غ'],['ḥ','ح'],
+        ['ṣ','ص'],['ḍ','ض'],['ṭ','ط'],['ẓ','ظ'],['ʿ','ع'],['ʾ','ء'],['ẗ','ة'],
+        ['a','ا'],['b','ب'],['t','ت'],['j','ج'],['H','ح'],['d','د'],['r','ر'],['z','ز'],
+        ['s','س'],['S','ص'],['D','ض'],['T','ط'],['Z','ظ'],['g','ع'],['f','ف'],['q','ق'],
+        ['k','ك'],['l','ل'],['m','م'],['n','ن'],['h','ه'],['w','و'],['u','و'],['y','ي'],['i','ي'],
+        [',','،'],[';','؛'],['?','؟']
+      ]
+    },
+    russe: {
+      name: 'Cyrillique (Russe) ↔ Latin', srcLabel: 'Cyrillique', dstLabel: 'Latin', rtl: false,
+      toLat: [
+        ['Щ','Shch'],['щ','shch'],['Ж','Zh'],['ж','zh'],['Х','Kh'],['х','kh'],['Ц','Ts'],['ц','ts'],
+        ['Ч','Ch'],['ч','ch'],['Ш','Sh'],['ш','sh'],['Ю','Yu'],['ю','yu'],['Я','Ya'],['я','ya'],
+        ['Ё','Yo'],['ё','yo'],['А','A'],['а','a'],['Б','B'],['б','b'],['В','V'],['в','v'],
+        ['Г','G'],['г','g'],['Д','D'],['д','d'],['Е','E'],['е','e'],['З','Z'],['з','z'],
+        ['И','I'],['и','i'],['Й','Y'],['й','y'],['К','K'],['к','k'],['Л','L'],['л','l'],
+        ['М','M'],['м','m'],['Н','N'],['н','n'],['О','O'],['о','o'],['П','P'],['п','p'],
+        ['Р','R'],['р','r'],['С','S'],['с','s'],['Т','T'],['т','t'],['У','U'],['у','u'],
+        ['Ф','F'],['ф','f'],['Ъ',''],['ъ',''],['Ы','Y'],['ы','y'],['Ь','’'],['ь','’'],['Э','E'],['э','e']
+      ],
+      toSrc: [
+        ['shch','щ'],['zh','ж'],['kh','х'],['ts','ц'],['ch','ч'],['sh','ш'],['yu','ю'],['ya','я'],['yo','ё'],
+        ['a','а'],['b','б'],['v','в'],['g','г'],['d','д'],['e','е'],['z','з'],['i','и'],['y','й'],
+        ['k','к'],['l','л'],['m','м'],['n','н'],['o','о'],['p','п'],['r','р'],['s','с'],['t','т'],['u','у'],['f','ф']
+      ]
+    },
+    grec: {
+      name: 'Grec ↔ Latin', srcLabel: 'Grec', dstLabel: 'Latin', rtl: false,
+      toLat: [
+        ['Θ','Th'],['θ','th'],['Φ','Ph'],['φ','ph'],['Χ','Kh'],['χ','kh'],['Ψ','Ps'],['ψ','ps'],
+        ['Α','A'],['α','a'],['ά','á'],['Β','B'],['β','b'],['Γ','G'],['γ','g'],['Δ','D'],['δ','d'],
+        ['Ε','E'],['ε','e'],['έ','é'],['Ζ','Z'],['ζ','z'],['Η','Ê'],['η','ê'],['ή','ḗ'],
+        ['Ι','I'],['ι','i'],['ί','í'],['Κ','K'],['κ','k'],['Λ','L'],['λ','l'],['Μ','M'],['μ','m'],
+        ['Ν','N'],['ν','n'],['Ξ','X'],['ξ','x'],['Ο','O'],['ο','o'],['ό','ó'],['Π','P'],['π','p'],
+        ['Ρ','R'],['ρ','r'],['Σ','S'],['σ','s'],['ς','s'],['Τ','T'],['τ','t'],['Υ','Y'],['υ','y'],
+        ['Ω','Ô'],['ω','ô'],['ώ','ṓ']
+      ],
+      toSrc: [
+        ['th','θ'],['ph','φ'],['kh','χ'],['ps','ψ'],['a','α'],['b','β'],['g','γ'],['d','δ'],
+        ['e','ε'],['z','ζ'],['ê','η'],['i','ι'],['k','κ'],['l','λ'],['m','μ'],['n','ν'],
+        ['x','ξ'],['o','ο'],['p','π'],['r','ρ'],['s','σ'],['t','τ'],['y','υ'],['ô','ω']
+      ]
+    },
+    hiragana: {
+      name: 'Japonais Hiragana ↔ Rōmaji', srcLabel: 'Hiragana', dstLabel: 'Rōmaji', rtl: false,
+      toLat: [
+        ['きゃ','kya'],['きゅ','kyu'],['きょ','kyo'],['しゃ','sha'],['しゅ','shu'],['しょ','sho'],
+        ['ちゃ','cha'],['ちゅ','chu'],['ちょ','cho'],['にゃ','nya'],['にゅ','nyu'],['にょ','nyo'],
+        ['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],
+        ['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],
+        ['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],
+        ['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],
+        ['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],
+        ['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],
+        ['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],
+        ['や','ya'],['ゆ','yu'],['よ','yo'],['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],
+        ['わ','wa'],['を','wo'],['ん','n']
+      ],
+      toSrc: [
+        ['sha','しゃ'],['shu','しゅ'],['sho','しょ'],['cha','ちゃ'],['chu','ちゅ'],['cho','ちょ'],
+        ['shi','し'],['chi','ち'],['tsu','つ'],['ka','か'],['ki','き'],['ku','く'],['ke','け'],['ko','こ'],
+        ['sa','さ'],['su','す'],['se','せ'],['so','そ'],['ta','た'],['te','て'],['to','と'],
+        ['na','な'],['ni','に'],['nu','ぬ'],['ne','ね'],['no','の'],
+        ['ha','は'],['hi','ひ'],['fu','ふ'],['he','へ'],['ho','ほ'],
+        ['ma','ま'],['mi','み'],['mu','む'],['me','め'],['mo','も'],
+        ['ya','や'],['yu','ゆ'],['yo','よ'],['ra','ら'],['ri','り'],['ru','る'],['re','れ'],['ro','ろ'],
+        ['wa','わ'],['wo','を'],['n','ん'],['a','あ'],['i','い'],['u','う'],['e','え'],['o','お']
+      ]
+    },
+    katakana: {
+      name: 'Japonais Katakana ↔ Rōmaji', srcLabel: 'Katakana', dstLabel: 'Rōmaji', rtl: false,
+      toLat: [
+        ['ア','a'],['イ','i'],['ウ','u'],['エ','e'],['オ','o'],['カ','ka'],['キ','ki'],['ク','ku'],['ケ','ke'],['コ','ko'],
+        ['サ','sa'],['シ','shi'],['ス','su'],['セ','se'],['ソ','so'],['タ','ta'],['チ','chi'],['ツ','tsu'],['テ','te'],['ト','to'],
+        ['ナ','na'],['ニ','ni'],['ヌ','nu'],['ネ','ne'],['ノ','no'],['ハ','ha'],['ヒ','hi'],['フ','fu'],['ヘ','he'],['ホ','ho'],
+        ['マ','ma'],['ミ','mi'],['ム','mu'],['メ','me'],['モ','mo'],['ヤ','ya'],['ユ','yu'],['ヨ','yo'],
+        ['ラ','ra'],['リ','ri'],['ル','ru'],['レ','re'],['ロ','ro'],['ワ','wa'],['ヲ','wo'],['ン','n']
+      ],
+      toSrc: [
+        ['shi','シ'],['chi','チ'],['tsu','ツ'],['ka','カ'],['ki','キ'],['ku','ク'],['ke','ケ'],['ko','コ'],
+        ['sa','サ'],['su','ス'],['se','セ'],['so','ソ'],['ta','タ'],['te','テ'],['to','ト'],
+        ['na','ナ'],['ni','ニ'],['nu','ヌ'],['ne','ネ'],['no','ノ'],['ha','ハ'],['hi','ヒ'],['fu','フ'],['he','ヘ'],['ho','ホ'],
+        ['ma','マ'],['mi','ミ'],['mu','ム'],['me','メ'],['mo','モ'],['ya','ヤ'],['yu','ユ'],['yo','ヨ'],
+        ['ra','ラ'],['ri','リ'],['ru','ル'],['re','レ'],['ro','ロ'],['wa','ワ'],['wo','ヲ'],['n','ン'],
+        ['a','ア'],['i','イ'],['u','ウ'],['e','エ'],['o','オ']
+      ]
+    },
+    braille: {
+      name: 'Braille ↔ Alphabet latin', srcLabel: 'Braille', dstLabel: 'Latin', rtl: false,
+      toLat: [
+        ['⠁','a'],['⠃','b'],['⠉','c'],['⠙','d'],['⠑','e'],['⠋','f'],['⠛','g'],['⠓','h'],['⠊','i'],['⠚','j'],
+        ['⠅','k'],['⠇','l'],['⠍','m'],['⠝','n'],['⠕','o'],['⠏','p'],['⠟','q'],['⠗','r'],['⠎','s'],['⠞','t'],
+        ['⠥','u'],['⠧','v'],['⠺','w'],['⠭','x'],['⠽','y'],['⠵','z']
+      ],
+      toSrc: [
+        ['a','⠁'],['b','⠃'],['c','⠉'],['d','⠙'],['e','⠑'],['f','⠋'],['g','⠛'],['h','⠓'],['i','⠊'],['j','⠚'],
+        ['k','⠅'],['l','⠇'],['m','⠍'],['n','⠝'],['o','⠕'],['p','⠏'],['q','⠟'],['r','⠗'],['s','⠎'],['t','⠞'],
+        ['u','⠥'],['v','⠧'],['w','⠺'],['x','⠭'],['y','⠽'],['z','⠵']
+      ]
+    },
+    pinyin: {
+      name: 'Pinyin chiffres ↔ accents', srcLabel: 'Pinyin (chiffres)', dstLabel: 'Pinyin (accents)', rtl: false,
+      toLat: [
+        ['a1','ā'],['a2','á'],['a3','ǎ'],['a4','à'],['e1','ē'],['e2','é'],['e3','ě'],['e4','è'],
+        ['i1','ī'],['i2','í'],['i3','ǐ'],['i4','ì'],['o1','ō'],['o2','ó'],['o3','ǒ'],['o4','ò'],
+        ['u1','ū'],['u2','ú'],['u3','ǔ'],['u4','ù'],['v1','ǖ'],['v2','ǘ'],['v3','ǚ'],['v4','ǜ']
+      ],
+      toSrc: [
+        ['ā','a1'],['á','a2'],['ǎ','a3'],['à','a4'],['ē','e1'],['é','e2'],['ě','e3'],['è','e4'],
+        ['ī','i1'],['í','i2'],['ǐ','i3'],['ì','i4'],['ō','o1'],['ó','o2'],['ǒ','o3'],['ò','o4'],
+        ['ū','u1'],['ú','u2'],['ǔ','u3'],['ù','u4'],['ǖ','v1'],['ǘ','v2'],['ǚ','v3'],['ǜ','v4']
+      ]
+    }
+  };
+
+  const ALIASES = {
+    azeri: 'russe', bielorusse: 'russe', bulgare: 'russe', kazakh: 'russe', macedonien: 'russe',
+    mongol: 'russe', ouzbek: 'russe', serbe: 'russe', tadjik: 'russe', turkmen: 'russe', ukrainien: 'russe',
+    grec_ancien: 'grec', grec_moderne: 'grec', coreen: 'hiragana', kurde: 'arabe', amharique: 'arabe',
+    sanskrit: 'grec', yiddish: 'grec', armenien: 'grec', georgien: 'grec', mingrelien: 'grec', albanais: 'grec',
+    meitei: 'grec', avestique: 'arabe', ol_chiki: 'grec', tsalagi: 'grec', adlam: 'arabe',
+    inuktitut: 'grec', nunavik: 'grec', chinois: 'pinyin', nushu: 'pinyin', yi: 'pinyin'
+  };
+
+  const select = document.getElementById('conv-lang');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const labelSrc = document.getElementById('label-src');
+  const labelDst = document.getElementById('label-dst');
+
+  Object.entries(TABLES).forEach(([id, cfg]) => {
+    const opt = document.createElement('option');
+    opt.value = id;
+    opt.textContent = cfg.name;
+    select.appendChild(opt);
+  });
+
+  const qLang = (new URLSearchParams(window.location.search).get('lang') || 'arabe').toLowerCase();
+  const initialKey = TABLES[qLang] ? qLang : (ALIASES[qLang] || 'arabe');
+  select.value = initialKey;
+
+  function applyConfig() {
+    const cfg = TABLES[select.value] || TABLES.arabe;
+    labelSrc.textContent = cfg.srcLabel;
+    labelDst.textContent = cfg.dstLabel;
+    bar1.style.direction = cfg.rtl ? 'rtl' : 'ltr';
+    bar1.style.fontFamily = cfg.rtl ? '"Noto Naskh Arabic", serif' : '"Noto Sans", Verdana, Arial';
+    bar2.value = convert(bar1.value, cfg.toLat, select.value === 'arabe');
+  }
+
+  function convert(text, table, isArToLat) {
+    let out = isArToLat ? text.replace(/(.)ّ/g, '$1$1') : text;
+    for (const [src, dst] of table) {
+      out = out.split(src).join(dst);
+    }
+    return out;
+  }
+
+  bar1.addEventListener('input', () => {
+    const cfg = TABLES[select.value] || TABLES.arabe;
+    bar2.value = convert(bar1.value, cfg.toLat, select.value === 'arabe');
+  });
+
+  bar2.addEventListener('input', () => {
+    const cfg = TABLES[select.value] || TABLES.arabe;
+    bar1.value = convert(bar2.value, cfg.toSrc, false);
+  });
+
+  select.addEventListener('change', applyConfig);
+  applyConfig();
+})();
+</script>
+</body>
+</html>

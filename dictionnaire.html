@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictionnaire arabe • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Dictionnaire arabe" data-title-en="Arabic Dictionary" data-sub-ar="القاموس العربي" data-crumb-fr="dictionnaire" data-crumb-en="dictionary"></header>
+
+<main class="page-wrap">
+  <div class="akuma-card">
+    <h2 data-fr="Rechercher un mot ou une racine" data-en="Search a word or root">Rechercher un mot ou une racine</h2>
+    <input type="search" id="dict-search" class="akuma-input" placeholder="Ex : سلام, كتاب, salām, livre...">
+    <table class="akuma-table">
+      <thead>
+        <tr>
+          <th data-fr="Arabe" data-en="Arabic">Arabe</th>
+          <th data-fr="Translittération" data-en="Transliteration">Translittération</th>
+          <th data-fr="Racine" data-en="Root">Racine</th>
+          <th data-fr="Français" data-en="French">Français</th>
+          <th data-fr="Anglais" data-en="English">Anglais</th>
+        </tr>
+      </thead>
+      <tbody id="dict-body"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script>
+(function () {
+  const ENTRIES = [
+    ['سلام', 'salām', 'س ل م', 'paix, salut', 'peace, greeting'],
+    ['كتاب', 'kitāb', 'ك ت ب', 'livre', 'book'],
+    ['مكتبة', 'maktaba', 'ك ت ب', 'bibliothèque', 'library'],
+    ['قلم', 'qalam', 'ق ل م', 'stylo, calame', 'pen'],
+    ['علم', 'ʿilm', 'ع ل م', 'science, savoir', 'knowledge, science'],
+    ['لغة', 'luġa', 'ل غ و', 'langue', 'language'],
+    ['عربية', 'ʿarabiyya', 'ع ر ب', 'arabe', 'Arabic'],
+    ['ماء', 'māʾ', 'م و ه', 'eau', 'water'],
+    ['شمس', 'šams', 'ش م س', 'soleil', 'sun'],
+    ['قمر', 'qamar', 'ق م ر', 'lune', 'moon'],
+    ['بيت', 'bayt', 'ب ي ت', 'maison', 'house'],
+    ['قلب', 'qalb', 'ق ل ب', 'cœur', 'heart'],
+    ['نور', 'nūr', 'ن و ر', 'lumière', 'light'],
+    ['حياة', 'ḥayāh', 'ح ي ي', 'vie', 'life'],
+    ['حب', 'ḥubb', 'ح ب ب', 'amour', 'love'],
+    ['شكرا', 'šukran', 'ش ك ر', 'merci', 'thank you'],
+    ['مرحبا', 'marḥaban', 'ر ح ب', 'bienvenue, bonjour', 'welcome, hello'],
+    ['صباح', 'ṣabāḥ', 'ص ب ح', 'matin', 'morning'],
+    ['مساء', 'masāʾ', 'م س و', 'soir', 'evening'],
+    ['كلمة', 'kalima', 'ك ل م', 'mot, parole', 'word']
+  ];
+
+  const input = document.getElementById('dict-search');
+  const tbody = document.getElementById('dict-body');
+
+  function normalizeAr(str) {
+    return str.replace(/[\u064B-\u065F\u0670]/g, '');
+  }
+
+  function render(query) {
+    const q = normalizeAr(query.trim().toLowerCase());
+    const rows = ENTRIES.filter((row) =>
+      !q || row.some((cell) => normalizeAr(cell.toLowerCase()).includes(q))
+    );
+    tbody.innerHTML = '';
+    rows.forEach(([ar, tr, root, fr, en]) => {
+      const trEl = document.createElement('tr');
+      trEl.innerHTML =
+        '<td class="ar-cell">' + ar + '</td>' +
+        '<td>' + tr + '</td>' +
+        '<td class="ar-cell" style="font-size:1.2rem;">' + root + '</td>' +
+        '<td>' + fr + '</td>' +
+        '<td>' + en + '</td>';
+      tbody.appendChild(trEl);
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('q') || '';
+  input.value = initialQ;
+  input.addEventListener('input', () => render(input.value));
+  render(initialQ);
+})();
+</script>
+</body>
+</html>

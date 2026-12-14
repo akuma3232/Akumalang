@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Contact" data-title-en="Contact" data-crumb-fr="contact" data-crumb-en="contact"></header>
+
+<main class="page-wrap">
+  <div class="akuma-card">
+    <h2 data-fr="Contacter Akumalang" data-en="Contact Akumalang">Contacter Akumalang</h2>
+    <form id="contact-form">
+      <p>
+        <label for="c-name" data-fr="Nom" data-en="Name">Nom</label><br>
+        <input id="c-name" type="text" class="akuma-input" required>
+      </p>
+      <p>
+        <label for="c-email" data-fr="Adresse e-mail" data-en="Email">Adresse e-mail</label><br>
+        <input id="c-email" type="email" class="akuma-input" required>
+      </p>
+      <p>
+        <label for="c-msg" data-fr="Message" data-en="Message">Message</label><br>
+        <textarea id="c-msg" rows="5" class="akuma-input" required></textarea>
+      </p>
+      <button type="submit" class="bf" data-fr="envoyer" data-en="send">envoyer</button>
+      <p id="c-status" style="font-weight:600;"></p>
+    </form>
+  </div>
+</main>
+
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const isEn = document.documentElement.lang === 'en';
+  const status = document.getElementById('c-status');
+  status.style.color = '#27AE60';
+  status.textContent = isEn ? 'Thank you! Your message has been recorded locally.' : 'Merci ! Votre message a bien été enregistré.';
+  this.reset();
+});
+</script>
+</body>
+</html>

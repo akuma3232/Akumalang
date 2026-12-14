@@ -1,0 +1,244 @@
+/* Akumalang extensions: logo-free header, theme switch, and sub-page components */
+
+.akuma-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  margin-bottom: 0.75rem;
+}
+
+.akuma-header-left {
+  flex: 1 1 0;
+  min-width: 140px;
+}
+
+.akuma-brand {
+  display: inline-block;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--text-color);
+  line-height: 1.2;
+}
+
+.akuma-brand:hover {
+  color: #33CC00;
+  text-decoration: none;
+}
+
+.akuma-breadcrumb {
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0 0;
+}
+
+.akuma-breadcrumb a {
+  text-decoration: none;
+}
+
+.akuma-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.akuma-header-center {
+  flex: 1 1 0;
+  text-align: center;
+  color: #33CC00;
+}
+
+.akuma-header-center h1 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.akuma-header-center .lar {
+  display: block;
+  font-size: 1.3rem;
+  opacity: 0.9;
+  margin-top: 0.15rem;
+}
+
+.akuma-header-right {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Light / Dark Mode Switch */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  border: 1.5px solid #33CC00;
+  background: transparent;
+  color: var(--text-color);
+  font-family: "Noto Sans", Verdana, Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-switch:hover {
+  background-color: rgba(51, 204, 0, 0.14);
+}
+
+.theme-switch-track {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background-color: #CBD5E1;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+body.dark-theme .theme-switch-track {
+  background-color: #33CC00;
+}
+
+.theme-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+
+body.dark-theme .theme-switch-thumb {
+  transform: translateX(12px);
+}
+
+.lang-switch {
+  cursor: pointer;
+  background: transparent;
+}
+
+/* Sub-pages layout */
+.page-wrap {
+  max-width: 960px;
+  margin: 1rem auto 2rem auto;
+  padding: 0 1rem;
+}
+
+.akuma-card {
+  background-color: var(--bg-color-cadr);
+  color: var(--text-color);
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+body.dark-theme .akuma-card {
+  background-color: #1E1E1E;
+}
+
+.akuma-card h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: #33CC00;
+}
+
+.akuma-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.65rem;
+}
+
+.akuma-tile {
+  display: block;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--text-color);
+  background: rgba(128, 128, 128, 0.05);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.akuma-tile:hover {
+  border-color: #33CC00;
+  background: rgba(51, 204, 0, 0.1);
+  color: var(--text-color);
+}
+
+.akuma-input {
+  width: 100%;
+  max-width: 460px;
+  padding: 0.45rem 0.65rem;
+  font-size: 1rem;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background-color: var(--bg-color-cadr);
+  color: var(--text-color);
+  box-sizing: border-box;
+}
+
+.akuma-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+
+.akuma-table th,
+.akuma-table td {
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+}
+
+.akuma-table th {
+  background-color: rgba(51, 204, 0, 0.12);
+}
+
+.akuma-table .ar-cell {
+  font-family: "Noto Naskh Arabic", "Times New Roman", serif;
+  font-size: 1.6rem;
+  direction: rtl;
+  color: var(--color-x);
+}
+
+.quiz-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.quiz-letter {
+  font-family: "Noto Naskh Arabic", serif;
+  font-size: 4rem;
+  line-height: 1.4;
+  color: #CC0033;
+  text-align: center;
+}
+
+body.dark-theme .quiz-letter {
+  color: #FF6B8B;
+}
+
+@media screen and (max-width: 720px) {
+  .akuma-header {
+    flex-wrap: wrap;
+  }
+  .akuma-header-center {
+    order: 3;
+    flex-basis: 100%;
+    padding-top: 0.35rem;
+  }
+}

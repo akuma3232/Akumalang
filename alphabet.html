@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alphabet arabe : graphie et prononciation • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Alphabet arabe" data-title-en="Arabic Alphabet" data-sub-ar="الأبجدية العربية" data-crumb-fr="alphabet arabe" data-crumb-en="arabic alphabet"></header>
+
+<main class="page-wrap">
+  <div class="akuma-card">
+    <p data-fr="Les 28 lettres de l'alphabet arabe et leurs formes selon leur position dans le mot. Cliquez sur une lettre pour la copier." data-en="The 28 letters of the Arabic alphabet and their positional forms. Click any letter to copy it.">Les 28 lettres de l'alphabet arabe et leurs formes selon leur position dans le mot. Cliquez sur une lettre pour la copier.</p>
+    <div id="copymes">&#x2705; copié !</div>
+    <table class="akuma-table">
+      <thead>
+        <tr>
+          <th data-fr="Nom" data-en="Name">Nom</th>
+          <th data-fr="Translitt." data-en="Translit.">Translitt.</th>
+          <th data-fr="Isolée" data-en="Isolated">Isolée</th>
+          <th data-fr="Initiale" data-en="Initial">Initiale</th>
+          <th data-fr="Médiane" data-en="Medial">Médiane</th>
+          <th data-fr="Finale" data-en="Final">Finale</th>
+          <th data-fr="Prononciation" data-en="Pronunciation">Prononciation</th>
+        </tr>
+      </thead>
+      <tbody id="alpha-body"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script>
+(function () {
+  const letters = [
+    ['ʾalif', 'ā / ʾ', 'ا', 'ا', 'ـا', 'ـا', 'voyelle longue ā / support de hamza'],
+    ['bāʾ', 'b', 'ب', 'بـ', 'ـبـ', 'ـب', 'b comme dans « bol »'],
+    ['tāʾ', 't', 'ت', 'تـ', 'ـتـ', 'ـت', 't dentale'],
+    ['thāʾ', 'ṯ', 'ث', 'ثـ', 'ـثـ', 'ـث', 'th anglais de « think »'],
+    ['jīm', 'ǧ', 'ج', 'جـ', 'ـجـ', 'ـج', 'dj / j selon les régions'],
+    ['ḥāʾ', 'ḥ', 'ح', 'حـ', 'ـحـ', 'ـح', 'h expiré du fond de la gorge'],
+    ['khāʾ', 'ḫ', 'خ', 'خـ', 'ـخـ', 'ـخ', 'jota espagnole / ch allemand de « Bach »'],
+    ['dāl', 'd', 'د', 'د', 'ـد', 'ـد', 'd doux'],
+    ['dhāl', 'ḏ', 'ذ', 'ذ', 'ـذ', 'ـذ', 'th anglais de « this »'],
+    ['rāʾ', 'r', 'ر', 'ر', 'ـر', 'ـر', 'r roulé'],
+    ['zāy', 'z', 'ز', 'ز', 'ـز', 'ـز', 'z comme dans « zèbre »'],
+    ['sīn', 's', 'س', 'سـ', 'ـسـ', 'ـس', 's sourd'],
+    ['shīn', 'š', 'ش', 'شـ', 'ـشـ', 'ـش', 'ch français de « chat »'],
+    ['ṣād', 'ṣ', 'ص', 'صـ', 'ـصـ', 'ـص', 's emphatique'],
+    ['ḍād', 'ḍ', 'ض', 'ضـ', 'ـضـ', 'ـض', 'd emphatique'],
+    ['ṭāʾ', 'ṭ', 'ط', 'طـ', 'ـطـ', 'ـط', 't emphatique'],
+    ['ẓāʾ', 'ẓ', 'ظ', 'ظـ', 'ـظـ', 'ـظ', 'z / dh emphatique'],
+    ['ʿayn', 'ʿ', 'ع', 'عـ', 'ـعـ', 'ـع', 'consonne pharyngale sonore'],
+    ['ghayn', 'ġ', 'غ', 'غـ', 'ـغـ', 'ـغ', 'r grasseyé parisien'],
+    ['fāʾ', 'f', 'ف', 'فـ', 'ـفـ', 'ـف', 'f'],
+    ['qāf', 'q', 'ق', 'قـ', 'ـقـ', 'ـق', 'k uvulaire profond'],
+    ['kāf', 'k', 'ك', 'كـ', 'ـكـ', 'ـك', 'k'],
+    ['lām', 'l', 'ل', 'لـ', 'ـلـ', 'ـل', 'l'],
+    ['mīm', 'm', 'م', 'مـ', 'ـمـ', 'ـم', 'm'],
+    ['nūn', 'n', 'ن', 'نـ', 'ـنـ', 'ـن', 'n'],
+    ['hāʾ', 'h', 'ه', 'هـ', 'ـهـ', 'ـه', 'h soufflé léger'],
+    ['wāw', 'w / ū', 'و', 'و', 'ـو', 'ـو', 'w / ou long'],
+    ['yāʾ', 'y / ī', 'ي', 'يـ', 'ـيـ', 'ـي', 'y / i long']
+  ];
+
+  const tbody = document.getElementById('alpha-body');
+  const msg = document.getElementById('copymes');
+  let timer = null;
+
+  letters.forEach(([name, tr, iso, ini, med, fin, pron]) => {
+    const row = document.createElement('tr');
+    row.innerHTML =
+      '<td><strong>' + name + '</strong></td>' +
+      '<td>' + tr + '</td>' +
+      '<td class="ar-cell" style="cursor:pointer;" title="Copier">' + iso + '</td>' +
+      '<td class="ar-cell">' + ini + '</td>' +
+      '<td class="ar-cell">' + med + '</td>' +
+      '<td class="ar-cell">' + fin + '</td>' +
+      '<td style="text-align:left;">' + pron + '</td>';
+    row.querySelector('.ar-cell').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(iso);
+        msg.classList.add('visible');
+        clearTimeout(timer);
+        timer = setTimeout(() => msg.classList.remove('visible'), 1500);
+      } catch (e) {}
+    });
+    tbody.appendChild(row);
+  });
+})();
+</script>
+</body>
+</html>

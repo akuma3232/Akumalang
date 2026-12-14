@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clavier en ligne Akumalang : une vaste collection d'alphabets &amp; langues</title>
+<meta name="description" content="Pour écrire un texte dans plus de 200 langues et alphabets. Caractères spéciaux, accents, et anciennes écritures">
+<meta name="Keywords" content="clavier, multilingue, akumalang">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+<style>
+.pa-index { margin-left:20%; }
+.col-kbindex { margin-left:14%; margin-right:6%; }
+.col-kbindex p { margin:0.1em 0 0.1em 0; }
+#liste-resultats p { line-height:1.6em; margin:0; padding:0; }
+#liste-resultats a { color: var(--color-x); text-decoration: none; }
+#liste-resultats a:hover { color: #DD0000; text-decoration: underline; }
+.die { display:table-cell; padding-right: 1.5em; }
+.dif { display:table-cell; }
+.ajax_search { padding-left: 4em; font-size:0.8em; }
+@media screen and (max-width:720px) {
+  .pa-index { margin-left:0; }
+  .die { padding-right: 0.5em; }
+}
+</style>
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Clavier multilingue" data-title-en="Multilingual Keyboard" data-crumb-fr="" data-crumb-en=""></header>
+
+<div class="cg"><span class="jf">&#x27A4;&#x202F;</span><a href="dictionnaire.html" data-fr="dictionnaires" data-en="dictionaries">dictionnaires</a></div>
+<div class="pa-index">
+  <p class="ajax_search" data-fr="écrire un mot-clé et sélectionner une page :" data-en="type a keyword and select a page:">écrire un mot-clé et sélectionner une page&#x202F;:</p>
+  <form name="f" onsubmit="return false;">
+    <div class="die"><button type="button" class="effb" id="clear-search" title="effacer">&#x2718;</button></div>
+    <div class="dif">
+      <input autofocus autocomplete="off" type="text" name="q" class="iptb" id="champ-recherche">
+      <div class="esph"></div>
+      <div id="liste-resultats"></div>
+    </div>
+  </form>
+</div>
+
+<div class="espd"></div>
+
+<h2 class="sta">Alphabets</h2>
+<div class="col-kbindex">
+<p><a class="lien" href="clavier.html?k=api">alphabet phonétique international (API)</a> </p>
+<p><a class="lien" href="clavier.html?k=latin_alphabet">alphabet latin pour toutes les langues</a> </p> 
+<p><a class="lien" href="clavier.html?k=cyrillique_alphabet">alphabet cyrillique pour toutes les langues</a> </p>
+<p><a class="lien" href="clavier-alphabet-arabe.html">alphabet arabe pour toutes les langues</a> </p>
+<p><a class="lien" href="clavier.html?k=diacritiques">diacritiques</a> </p> 
+</div>
+<br>
+<div class="col-kb">
+<p><a class="lien" href="clavier.html?k=abkhaze">abkhaze</a> </p>
+<p><a class="lien" href="clavier.html?k=albanais">albanais</a></p>
+<p><a class="lien" href="clavier.html?k=elbasan">albanais (elbasan)</a> <a title="novembre 2026" class="new" href="nouveautes.html">NOUVEAU</a> </p>
+<p><a class="lien" href="clavier.html?k=allemand">allemand</a></p>
+<p><a class="lien" href="clavier.html?k=allemand_fraktur">allemand (fraktur)</a></p>
+<p><a class="lien" href="clavier.html?k=geez">amharique</a></p>
+<p><a class="lien" href="clavier.html?k=amharique_latin">amharique (latin)</a> </p>
+<p><a class="lien" href="clavier.html?k=anatolien">anatolien (hiéroglyphes)</a> </p>
+<p><a class="lien" href="clavier.html?k=anglais">anglais (ancien)</a></p>
+<p><a class="lien" href="arabe.html">arabe</a></p>
+<p><a class="lien" href="clavier-coranique.html">arabe coranique</a> <a title="août 2026" class="new" href="nouveautes.html">NOUVEAU</a> </p>
+<p><a class="lien" href="clavier-latin.html">arabe (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=arabique_nord">arabique (nord)</a> </p>
+<p><a class="lien" href="clavier.html?k=arabique_sud">arabique (sud)</a> </p>
+<p><a class="lien" href="clavier.html?k=arameen">araméen</a> </p>
+<p><a class="lien" href="clavier.html?k=armenien">arménien</a></p>
+<p><a class="lien" href="clavier.html?k=armenien_occidental">arménien occidental</a></p>
+<p><a class="lien" href="clavier.html?k=assamais">assamais</a> </p>
+<p><a class="lien" href="clavier.html?k=avesta">avestique</a></p>
+<p><a class="lien" href="clavier.html?k=avestique_latin">avestique (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=azeri">azéri</a></p>
+<p><a class="lien" href="clavier.html?k=azeri_cyrillique">azéri (cyrillique)</a></p>
+<p><a class="lien" href="clavier.html?k=bali">balinais</a> </p>
+<p><a class="lien" href="clavier.html?k=bambara">bambara</a></p>
+<p><a class="lien" href="clavier.html?k=bamum">bamoum</a></p>
+<p><a class="lien" href="clavier.html?k=bashkir">bashkir</a></p>
+<p><a class="lien" href="clavier.html?k=batak_toba">batak</a></p>
+<p><a class="lien" href="clavier.html?k=bengali">bengali</a></p>
+<p><a class="lien" href="clavier.html?k=tamazight">berbère</a></p>
+<p><a class="lien" href="clavier.html?k=tamazight_latin">berbère (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=bhojpuri">bhojpuri (devanāgarī)</a> </p>
+<p><a class="lien" href="clavier.html?k=kaithi">bhojpuri (kaithi)</a> </p>
+<p><a class="lien" href="clavier.html?k=bielorusse">biélorusse</a></p>
+<p><a class="lien" href="clavier.html?k=birman">birman</a></p>
+<p><a class="lien" href="clavier.html?k=bosniaque">bosniaque</a></p>
+<p><a class="lien" href="clavier.html?k=arebica">bosniaque (arabe)</a></p>
+<p><a class="lien" href="clavier.html?k=bugi">bouguinais</a> </p>
+<p><a class="lien" href="clavier.html?k=brahmi">brāhmī</a></p>
+<p><a class="lien" href="clavier.html?k=buhid">buhid</a> </p>
+<p><a class="lien" href="clavier.html?k=bulgare">bulgare</a></p>
+<p><a class="lien" href="clavier.html?k=cachemiri_devanagari">cachemiri (devanāgarī)</a> </p>
+<p><a class="lien" href="clavier.html?k=cachemiri">cachemiri (arabe)</a></p>
+<p><a class="lien" href="clavier.html?k=cachoube">cachoube</a></p>
+<p><a class="lien" href="clavier.html?k=cantonais">cantonais</a></p>
+<p><a class="lien" href="clavier.html?k=catalan">catalan</a></p>
+<p><a class="lien" href="clavier.html?k=chakma">chakma</a></p>
+<p><a class="lien" href="clavier.html?k=tsalagi">cherokee</a></p>
+<p><a class="lien" href="clavier.html?k=chinois">chinois (simplifié)</a></p>
+<p><a class="lien" href="clavier.html?k=chinois_traditionnel">chinois (traditionnel)</a></p>
+<p><a class="lien" href="clavier.html?k=han">chinois (han)</a></p>
+<p><a class="lien" href="clavier.html?k=chinois_pinyin">chinois (pinyin)</a></p>
+<p><a class="lien" href="clavier.html?k=bopomofo">chinois (bopomofo)</a></p>
+<p><a class="lien" href="clavier.html?k=copte">copte</a></p>
+<p><a class="lien" href="clavier.html?k=hangeul">coréen</a></p>
+<p><a class="lien" href="clavier.html?k=coreen_ancien">coréen (ancien)</a> </p>
+<p><a class="lien" href="clavier.html?k=corse">corse</a></p>
+<p><a class="lien" href="clavier.html?k=creole">créole</a></p>
+<p><a class="lien" href="clavier.html?k=croate">croate</a></p>
+<p><a class="lien" href="clavier.html?k=danois">danois</a></p>
+<p><a class="lien" href="clavier.html?k=hieroglyphe">égyptien (hiéroglyphes)</a></p>
+<p><a class="lien" href="clavier.html?k=egyptien_latin">égyptien (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=espagnol">espagnol</a></p>
+<p><a class="lien" href="clavier.html?k=esperanto">espéranto</a></p>
+<p><a class="lien" href="clavier.html?k=estonien">estonien</a></p>
+<p><a class="lien" href="clavier.html?k=etrusque">étrusque</a> <a title="juillet 2026" class="new" href="nouveautes.html">NOUVEAU</a> </p>
+<p><a class="lien" href="clavier.html?k=ewe">éwé</a></p>
+<p><a class="lien" href="clavier.html?k=feroien">féroïen</a></p>
+<p><a class="lien" href="clavier.html?k=suomi">finnois</a></p>
+<p><a class="lien" href="clavier.html?k=fon">fon</a></p>
+<p><a class="lien" href="clavier.html?k=francais">français</a></p>
+<p><a class="lien" href="clavier.html?k=gaelique_ecossais">gaélique écossais</a></p>
+<p><a class="lien" href="clavier.html?k=gaelique_irlandais">gaélique irlandais</a></p>
+<p><a class="lien" href="clavier.html?k=galicien">galicien</a></p>
+<p><a class="lien" href="clavier.html?k=gallois">gallois</a></p>
+<p><a class="lien" href="clavier.html?k=georgien">géorgien</a></p>
+<p><a class="lien" href="clavier.html?k=georgien_ancien">géorgien (ancien)</a></p>
+<p><a class="lien" href="clavier.html?k=glagolitique">glagolitique</a></p>
+<p><a class="lien" href="clavier.html?k=gotique">gotique</a> </p>
+<p><a class="lien" href="clavier.html?k=gotique_latin">gotique (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=gujarati">goujarati</a></p>
+<p><a class="lien" href="clavier.html?k=grec_moderne">grec moderne</a></p>
+<p><a class="lien" href="clavier.html?k=grec_ancien">grec ancien</a></p>
+<p><a class="lien" href="clavier.html?k=chypriote">grec archaïque (chypriote)</a></p>
+<p><a class="lien" href="clavier.html?k=lineaire_b">grec archaïque (linéaire B)</a></p>
+<p><a class="lien" href="clavier.html?k=grec_latin">grec (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=guarani">guarani</a></p>
+<p><a class="lien" href="clavier.html?k=hanunoo">hanunó'o</a></p>
+<p><a class="lien" href="clavier.html?k=hausa">haoussa</a></p>
+<p><a class="lien" href="clavier.html?k=hausa_ajami">haoussa (arabe)</a> </p>
+<p><a class="lien" href="clavier.html?k=hawai">hawaïen</a></p>
+<p><a class="lien" href="clavier.html?k=hebreu">hébreu moderne</a></p>
+<p><a class="lien" href="clavier.html?k=hebreu_biblique">hébreu biblique</a> </p>
+<p><a class="lien" href="clavier.html?k=hebreu_latin">hébreu (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=hebreu_rachi">hébreu (rachi)</a></p>
+<p><a class="lien" href="clavier.html?k=hindi">hindi</a></p>
+<p><a class="lien" href="clavier.html?k=hongrois">hongrois</a></p>
+<p><a class="lien" href="clavier.html?k=rovas">hongrois (runes)</a></p>
+<p><a class="lien" href="clavier.html?k=indo_europeen">indo-européen</a></p>
+<p><a class="lien" href="clavier.html?k=ingouche_cyrillique">ingouche</a></p>
+<p><a class="lien" href="clavier.html?k=inuktitut">inuktitut</a></p>
+<p><a class="lien" href="clavier.html?k=nunavik">inuktitut nunavik</a></p>
+<p><a class="lien" href="clavier.html?k=islandais">islandais</a></p>
+<p><a class="lien" href="clavier.html?k=italien">italien</a> </p>
+<p><a class="lien" href="clavier.html?k=italique">italique</a></p>
+<p><a class="lien" href="clavier.html?k=japonais">japonais (kanji &amp; kana)</a></p>
+<p><a class="lien" href="clavier.html?k=hiragana">japonais (hiragana)</a></p>
+<p><a class="lien" href="clavier.html?k=katakana">japonais (katakana)</a></p>
+<p><a class="lien" href="clavier.html?k=jawa">javanais jawa</a> </p>
+<p><a class="lien" href="clavier.html?k=kawi">javanais (vieux) kawi</a> </p>
+<p><a class="lien" href="clavier.html?k=kabiye">kabiyè</a></p>
+<p><a class="lien" href="clavier.html?k=kannada">kannada</a></p>
+<p><a class="lien" href="clavier.html?k=kazakh">kazakh</a></p>
+<p><a class="lien" href="clavier.html?k=kazakh_latin">kazakh (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=kazakh_arabe">kazakh (arabe)</a></p>
+<p><a class="lien" href="clavier.html?k=khmer">khmer</a></p>
+<p><a class="lien" href="clavier.html?k=khowar">khowar</a></p>
+<p><a class="lien" href="clavier.html?k=kirghiz">kirghize</a></p>
+<p><a class="lien" href="clavier.html?k=kurde">kurde</a></p>
+<p><a class="lien" href="clavier.html?k=sorani">kurde sorani</a></p>
+<p><a class="lien" href="clavier.html?k=kurde_cyrillique">kurde (cyrillique)</a></p>
+<p><a class="lien" href="clavier.html?k=lao">lao</a></p>
+<p><a class="lien" href="clavier.html?k=sami">lapon</a></p>
+<p><a class="lien" href="clavier.html?k=latin">latin</a></p>
+<p><a class="lien" href="clavier.html?k=lepcha">lepcha</a> </p>
+<p><a class="lien" href="clavier.html?k=letton">letton</a></p>
+<p><a class="lien" href="clavier.html?k=letton_fraktur">letton (fraktur)</a></p>
+<p><a class="lien" href="clavier.html?k=lingala">lingala</a></p>
+<p><a class="lien" href="clavier.html?k=lisu">lissou</a></p>
+<p><a class="lien" href="clavier.html?k=lituanien">lituanien</a></p>
+<p><a class="lien" href="clavier.html?k=live">live</a> <a title="octobre 2026" class="new" href="nouveautes.html">NOUVEAU</a></p>
+<p><a class="lien" href="clavier.html?k=lycien">lycien</a> </p>
+<p><a class="lien" href="clavier.html?k=lydien">lydien</a> </p>
+<p><a class="lien" href="clavier.html?k=makasar">macassar</a> </p>
+<p><a class="lien" href="clavier.html?k=macedonien">macédonien</a></p>
+<p><a class="lien" href="clavier.html?k=mahajani">mahajani</a></p>
+<p><a class="lien" href="clavier.html?k=jawi">malais jawi</a></p>
+<p><a class="lien" href="clavier.html?k=malayalam">malayalam</a></p>
+<p><a class="lien" href="clavier.html?k=thaana">maldivien</a></p>
+<p><a class="lien" href="clavier.html?k=maltais">maltais</a></p>
+<p><a class="lien" href="clavier.html?k=mandeen">mandéen</a> <a title="octobre 2026" class="new" href="nouveautes.html">NOUVEAU</a></p>
+<p><a class="lien" href="clavier.html?k=maori">maori</a></p>
+<p><a class="lien" href="clavier.html?k=marathi">marathi (devanāgarī)</a> </p>
+<p><a class="lien" href="clavier.html?k=modi">marathi (modī)</a> </p>
+<p><a class="lien" href="clavier.html?k=meitei">meitei</a> </p>
+<p><a class="lien" href="clavier.html?k=mingrelien">mingrélien</a> </p>
+<p><a class="lien" href="clavier.html?k=mongol_bitchig">mongol bitchig</a></p>
+<p><a class="lien" href="clavier.html?k=mongol">mongol (cyrillique)</a></p>
+<p><a class="lien" href="clavier.html?k=montenegrin">monténégrin</a> </p>
+<p><a class="lien" href="clavier.html?k=nabateen">nabatéen</a> </p>
+<p><a class="lien" href="clavier.html?k=neerlandais">néerlandais</a></p>
+<p><a class="lien" href="clavier.html?k=nepalais">népalais</a></p>
+<p><a class="lien" href="clavier.html?k=nko">n'ko</a> </p>
+<p><a class="lien" href="clavier.html?k=norrois">norrois (vieux)</a></p>
+<p><a class="lien" href="clavier.html?k=norvegien">norvégien</a></p>
+<p><a class="lien" href="clavier.html?k=nushu">nüshu</a> <a title="juillet 2026" class="new" href="nouveautes.html">NOUVEAU</a> </p>
+<p><a class="lien" href="clavier.html?k=oc">occitan</a></p>
+<p><a class="lien" href="clavier.html?k=ogham">ogham</a> </p>
+<p><a class="lien" href="clavier.html?k=odia">oriya</a></p>
+<p><a class="lien" href="clavier.html?k=ossete">ossète</a></p>
+<p><a class="lien" href="clavier.html?k=uyghur">ouïghour</a></p>
+<p><a class="lien" href="clavier.html?k=uyghur_ancien">ouïghour ancien</a></p>
+<p><a class="lien" href="clavier.html?k=ourdou">ourdou</a></p>
+<p><a class="lien" href="clavier.html?k=ouzbek">ouzbek</a></p>
+<p><a class="lien" href="clavier.html?k=ouzbek_latin">ouzbek (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=pashto">pachto</a></p>
+<p><a class="lien" href="clavier.html?k=palmyre">palmyrénien</a> <a title="avril 2026" class="new" href="nouveautes.html">NOUVEAU</a></p>
+<p><a class="lien" href="clavier.html?k=gurmukhi">panjabi</a></p>
+<p><a class="lien" href="clavier.html?k=shahmukhi">panjabi (arabe)</a></p>
+<p><a class="lien" href="clavier.html?k=persan">persan</a></p>
+<p><a class="lien" href="clavier.html?k=perse">perse (vieux)</a></p>
+<p><a class="lien" href="clavier.html?k=fulfulde">peul (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=adlam">peul (adlam)</a> </p>
+<p><a class="lien" href="clavier.html?k=phenicien">phénicien</a></p>
+<p><a class="lien" href="clavier.html?k=polonais">polonais</a></p>
+<p><a class="lien" href="clavier.html?k=portugais">portugais</a></p>
+<p><a class="lien" href="clavier.html?k=rohingya">rohingya (arabe)</a> </p>
+<p><a class="lien" href="clavier.html?k=rohingya_hanifi">rohingya (hanifi)</a> </p>
+<p><a class="lien" href="clavier.html?k=roumain">roumain</a></p>
+<p><a class="lien" href="clavier.html?k=rromani">rromani</a></p>
+<p><a class="lien" href="clavier.html?k=futhark_vieux">runes germaniques</a></p>
+<p><a class="lien" href="clavier.html?k=futhark">runes scandinaves</a></p>
+<p><a class="lien" href="clavier.html?k=futhorc">runes anglo-saxonnes</a> </p>
+<p><a class="lien" href="clavier.html?k=russe">russe</a></p>
+<p><a class="lien" href="clavier.html?k=russe_latin">russe (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=samaritain">samaritain</a> </p>
+<p><a class="lien" href="clavier.html?k=sanskrit_devanagari">sanskrit devanāgarī</a></p>
+<p><a class="lien" href="clavier.html?k=grantha">sanskrit granthā</a></p>
+<p><a class="lien" href="clavier.html?k=nandinagari">sanskrit nandināgarī</a> </p>
+<p><a class="lien" href="clavier.html?k=sharada">sanskrit shāradā</a> </p>
+<p><a class="lien" href="clavier.html?k=sanskrit_devanagari_uttara">sanskrit uttarā</a></p>
+<p><a class="lien" href="clavier.html?k=sanskrit_vedique">sanskrit védique</a></p>
+<p><a class="lien" href="clavier.html?k=sanskrit_latin">sanskrit (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=santali">santali ol chiki</a></p>
+<p><a class="lien" href="clavier.html?k=santali_latin">santali (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=saurashtra">saurashtra</a> </p>
+<p><a class="lien" href="clavier.html?k=serbe">serbe</a></p>
+<p><a class="lien" href="clavier.html?k=serbe_latin">serbe (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=siddham">siddham</a> </p>
+<p><a class="lien" href="clavier.html?k=sindhi">sindhi (arabe)</a></p>
+<p><a class="lien" href="clavier.html?k=sindhi_devanagari">sindhi devanāgarī</a> <a title="août 2026" class="new" href="nouveautes.html">NOUVEAU</a></p>
+<p><a class="lien" href="clavier.html?k=khudabadi">sindhi khudabadi</a> <a title="août 2026" class="new" href="nouveautes.html">NOUVEAU</a></p>
+<p><a class="lien" href="clavier.html?k=sinhala">singhalais</a></p>
+<p><a class="lien" href="clavier.html?k=slave">slave (vieux)</a> </p>
+<p><a class="lien" href="clavier.html?k=slovaque">slovaque</a></p>
+<p><a class="lien" href="clavier.html?k=slovene">slovène</a></p>
+<p><a class="lien" href="clavier.html?k=osmanya">somali osmanya</a></p>
+<p><a class="lien" href="clavier.html?k=sorabe">sorabe</a></p>
+<p><a class="lien" href="clavier.html?k=sunda">soundanais</a> </p>
+<p><a class="lien" href="clavier.html?k=suedois">suédois</a></p>
+<p><a class="lien" href="clavier.html?k=swahili_ajami">swahili (arabe)</a> </p>
+<p><a class="lien" href="clavier.html?k=syriaque">syriaque</a></p>
+<p><a class="lien" href="clavier.html?k=syriaque_latin">syriaque (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=tadjik">tadjik</a></p>
+<p><a class="lien" href="clavier.html?k=baybayin">tagalog baybayin</a></p>
+<p><a class="lien" href="clavier.html?k=tagbanua">tagbanua</a> </p>
+<p><a class="lien" href="clavier.html?k=tahiti">tahitien</a></p>
+<p><a class="lien" href="clavier.html?k=tamoul">tamoul</a></p>
+<p><a class="lien" href="clavier.html?k=brahmi_tamoul">tamoul (brāhmī)</a> </p>
+<p><a class="lien" href="clavier.html?k=tangoute">tangoute</a> <a title="octobre 2026" class="new" href="nouveautes.html">NOUVEAU</a> </p>
+<p><a class="lien" href="clavier.html?k=tatar">tatar</a></p>
+<p><a class="lien" href="clavier.html?k=tatar_latin">tatar (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=tatar_crimee">tatar de Crimée</a></p>
+<p><a class="lien" href="clavier.html?k=tatar_crimee_latin">tatar de Crimée (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=tatar_dobrogee">tatar de Dobrogée</a></p>
+<p><a class="lien" href="clavier.html?k=tcheque">tchèque</a></p>
+<p><a class="lien" href="clavier.html?k=tchetchene_cyrillique">tchétchène</a></p>
+<p><a class="lien" href="clavier.html?k=telugu">télougou</a></p>
+<p><a class="lien" href="clavier.html?k=thai">thaï</a></p>
+<p><a class="lien" href="clavier.html?k=tibetain">tibétain</a></p>
+<p><a class="lien" href="clavier.html?k=geez_tigrinya">tigrigna</a></p>
+<p><a class="lien" href="clavier.html?k=torwali">torwali</a></p>
+<p><a class="lien" href="clavier.html?k=tifinagh">touareg</a></p>
+<p><a class="lien" href="clavier.html?k=turc">turc</a></p>
+<p><a class="lien" href="clavier.html?k=turc_ottoman">turc ottoman</a></p>
+<p><a class="lien" href="clavier.html?k=orkhon">turc (vieux) Orkhon</a> </p>
+<p><a class="lien" href="clavier.html?k=turkmen_cyrillique">turkmène</a></p>
+<p><a class="lien" href="clavier.html?k=turkmen">turkmène (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=ukrainien">ukrainien</a></p>
+<p><a class="lien" href="clavier.html?k=ukrainien_latin">ukrainien (latin)</a></p>
+<p><a class="lien" href="clavier.html?k=vai">vaï</a> </p>
+<p><a class="lien" href="clavier.html?k=viet">vietnamien</a></p>
+<p><a class="lien" href="clavier.html?k=wolof">wolof</a></p>
+<p><a class="lien" href="clavier.html?k=wu">wu</a> <a title="octobre 2026" class="new" href="nouveautes.html">NOUVEAU</a> </p>
+<p><a class="lien" href="clavier.html?k=yezidi">yézidi</a></p>
+<p><a class="lien" href="clavier.html?k=yi">yi (nuosu)</a> <a title="août 2026" class="new" href="nouveautes.html">NOUVEAU</a></p>
+<p><a class="lien" href="clavier.html?k=yiddish">yiddish</a></p>
+<p><a class="lien" href="clavier.html?k=yoruba">yoruba</a></p>
+
+</div>
+
+<div class="espc"></div>
+<div class="pa">
+<a href="clavier.html?k=braille" class="lien">braille</a><br>
+<a href="clavier.html?k=emoji" class="lien">émoji</a> <a title="décembre 2026" class="new" href="nouveautes.html">NOUVEAU</a>
+</div>
+<h2 class="st">Conversion</h2>
+<div class="pa">
+<a class="lien" href="conversion-casse.html">conversion majuscules &#x2194; minuscules&#x202F;: tous les alphabets</a> + 
+<a class="lien" href="conversion-casse.html?mode=turc">langues turques</a> 
+<br>
+<br>
+<a class="lien" href="morse.html">conversion en morse &amp; code morse</a> 
+</div>
+<div class="espb"></div>
+<p class="pp">Conversion en alphabet latin&#x202F;:</p>
+<div class="pa">
+<p><a href="conversion.html?lang=azeri" class="lien">azéri</a> | <a href="conversion.html?lang=bielorusse" class="lien">biélorusse</a> | <a href="conversion.html?lang=bulgare" class="lien">bulgare</a> | <a href="conversion.html?lang=kazakh" class="lien">kazakh</a> | <a class="lien" href="conversion.html?lang=macedonien">macédonien</a> 
+| <a href="conversion.html?lang=mongol" class="lien">mongol</a> | <a href="conversion.html?lang=ouzbek" class="lien">ouzbek</a> | <a class="lien" href="conversion.html?lang=russe">russe</a> | <a class="lien" href="conversion.html?lang=serbe">serbe</a> 
+| <a href="conversion.html?lang=tadjik" class="lien">tadjik</a> | <a href="conversion.html?lang=turkmen" class="lien">turkmen</a> | <a href="conversion.html?lang=ukrainien" class="lien">ukrainien</a> </p>
+<p><a class="lien" href="conversion.html?lang=grec">grec ancien</a> | <a class="lien" href="conversion.html?lang=grec_moderne">grec moderne</a> </p>
+<p><a class="lien" href="conversion.html?lang=armenien">arménien</a> | <a class="lien" href="conversion.html?lang=georgien">géorgien</a> | <a class="lien" href="conversion.html?lang=mingrelien">mingrélien</a>  | <a class="lien" href="conversion.html?lang=albanais">albanais</a> </p>
+<p><a href="conversion.html?lang=hiragana" class="lien">japonais hiragana</a> | <a href="conversion.html?lang=katakana" class="lien">katakana</a> </p>
+<p><a href="conversion.html?lang=coreen" class="lien">coréen (hangeul-latin)</a> </p>
+<p><a href="conversion.html" class="lien">arabe</a> | <a class="lien" href="conversion.html?lang=amharique">amharique</a> </p>
+<p><a href="conversion.html?lang=yiddish" class="lien">yiddish</a> </p>
+<p><a href="conversion.html?lang=kurde" class="lien">kurde (arabe-latin)</a> </p>
+<p><a href="conversion.html?lang=sanskrit" class="lien">sanskrit (devanāgarī-latin)</a> | <a class="lien" href="conversion.html?lang=meitei">meitei</a> | <a class="lien" href="conversion.html?lang=avestique">avestique</a></p>
+<p><a href="conversion.html?lang=ol_chiki" class="lien">santali (ol chiki-latin)</a> </p>
+<p><a href="conversion.html?lang=tsalagi" class="lien">cherokee (tsalagi-latin)</a> | <a href="conversion.html?lang=adlam" class="lien">peul (adlam-latin)</a> </p>
+<p><a class="lien" href="conversion.html?lang=inuktitut">inuktitut</a> | <a class="lien" href="conversion.html?lang=nunavik">nunavik</a></p>
+<br>
+<p><a href="conversion.html?lang=pinyin" class="lien">chinois pinyin chiffres &#x2194; accents</a> </p>
+<p><a href="conversion.html?lang=chinois" class="lien">chinois caractères simplifiés &#x2194; traditionnels</a> </p>
+<p><a href="conversion.html?lang=nushu" class="lien">nüshu</a>  | <a href="conversion.html?lang=yi" class="lien">yi</a> <a title="août 2026" class="new" href="nouveautes.html">NOUVEAU</a> </p>
+<br>
+
+<p><a href="conversion.html?lang=braille" class="lien">braille</a></p>
+</div>
+
+<h2 class="st">Test en ligne </h2>
+
+<p class="pp">Pour apprendre à reconnaître les lettres &amp; caractères&#x202F;: </p>
+<p class="pa"><a href="test.html?lang=grec" class="lien">grec</a> | <a href="test.html?lang=arabe" class="lien">arabe</a> | <a href="test.html?lang=hiragana" class="lien">hiragana (japonais)</a> | <a href="test.html?lang=devanagari" class="lien">devanāgarī (sanskrit)</a> </p>
+
+<div class="espb"></div>
+<p class="pp"><span class="ji">&#x2192;</span> <a href="dictionnaire.html">dictionnaires</a> dans toutes les langues </p>
+<p class="pp"><span class="ji">&#x2192;</span> <a href="alphabet.html">alphabets</a> dans toutes les langues </p>
+<p class="pp"><span class="ji">&#x2192;</span> <a href="calendrier-romain.html">calendrier romain</a>&#x202F;: conversion de dates <a title="septembre 2026" class="new" href="nouveautes.html">NOUVEAU</a> </p>
+<p class="pp"><span class="ji">&#x2192;</span> <a href="calculatrice.html">calculatrice en ligne</a> </p>
+
+
+<div class="espb"></div>
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script src="js/keyboards.js"></script>
+<script>
+(function () {
+  const champ = document.getElementById('champ-recherche');
+  const conteneur = document.getElementById('liste-resultats');
+  const clearBtn = document.getElementById('clear-search');
+
+  const EXTRA_ITEMS = [
+    { title: 'Clavier arabe', url: 'arabe.html' },
+    { title: 'Clavier arabe coranique', url: 'clavier-coranique.html' },
+    { title: 'Clavier arabe translittéré', url: 'clavier-latin.html' },
+    { title: 'Conversion arabe ↔ latin', url: 'conversion.html' },
+    { title: 'Conversion majuscules ↔ minuscules', url: 'conversion-casse.html' },
+    { title: 'Conversion en morse', url: 'morse.html' },
+    { title: 'Dictionnaire arabe', url: 'dictionnaire.html' },
+    { title: 'Alphabet arabe', url: 'alphabet.html' },
+    { title: 'Test lettres arabes', url: 'test.html?lang=arabe' },
+    { title: 'Coran en ligne', url: 'coran.html' },
+    { title: 'Calendrier romain', url: 'calendrier-romain.html' },
+    { title: 'Calculatrice en ligne', url: 'calculatrice.html' }
+  ];
+
+  function normaliser(txt) {
+    return txt.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[-–—]/g, ' ');
+  }
+
+  function runSearch() {
+    const q = normaliser(champ.value.trim());
+    conteneur.innerHTML = '';
+    if (q.length < 2) return;
+
+    const kbItems = window.AKUMALANG_KEYBOARDS.CATALOG.map(([slug, label]) => ({
+      title: label,
+      url: window.AKUMALANG_KEYBOARDS.getKeyboardUrl(slug)
+    }));
+
+    const all = [...EXTRA_ITEMS, ...kbItems];
+    const seen = new Set();
+    const matches = all.filter((item) => {
+      const norm = normaliser(item.title);
+      if (!norm.includes(q) || seen.has(item.url + item.title)) return false;
+      seen.add(item.url + item.title);
+      return true;
+    }).slice(0, 20);
+
+    if (matches.length === 0) {
+      const p = document.createElement('p');
+      p.textContent = document.documentElement.lang === 'en' ? 'No results found.' : 'Aucun résultat.';
+      conteneur.appendChild(p);
+      return;
+    }
+
+    matches.forEach((item) => {
+      const p = document.createElement('p');
+      const a = document.createElement('a');
+      a.href = item.url;
+      a.textContent = item.title;
+      p.appendChild(a);
+      conteneur.appendChild(p);
+    });
+  }
+
+  champ.addEventListener('input', runSearch);
+  clearBtn.addEventListener('click', () => {
+    champ.value = '';
+    conteneur.innerHTML = '';
+    champ.focus();
+  });
+})();
+</script>
+</body>
+</html>

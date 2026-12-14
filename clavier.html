@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clavier multilingue • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/arabe.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+<script src="js/base.js"></script>
+<script src="js/copyres.js"></script>
+<script src="js/savetxt.js"></script>
+<script src="js/tooltip.js"></script>
+<script src="js/spell.js"></script>
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Clavier multilingue" data-title-en="Multilingual Keyboard" data-crumb-fr="clavier" data-crumb-en="keyboard"></header>
+
+<div class="cg">
+  <span class="jf">&#x27A4;&#x202F;</span><a href="arabe.html" data-fr="clavier arabe" data-en="Arabic keyboard">clavier arabe</a>
+  <span class="jf">&#x27A4;&#x202F;</span><a href="index.html" data-fr="tous les claviers" data-en="all keyboards">tous les claviers</a>
+</div>
+<div class="esp"></div>
+
+<div class="center notranslate" translate="no">
+  <div class="supca">
+    <div class="entete">
+      <label for="curseur" data-i18n="sizeLabel">taille&#x202F;:</label>
+      <input type="range" id="curseur" min="1" max="3" step="0.1" value="1.8">
+    </div>
+    <div>
+      <select id="kb-select" class="bf" onchange="if(this.value && !this.disabled) location.href=this.value;"></select>
+    </div>
+    <div></div>
+  </div>
+  <div class="esp"></div>
+
+  <textarea autofocus autocomplete="off" spellcheck="false" id="bar" rows="4" class="cadr"></textarea>
+  <div class="esp"></div>
+  <input type="button" class="bf" onclick="copy()" data-i18n="copy" value="copier">
+  <input type="button" class="bf" onclick="savetext()" data-i18n="save" data-i18n-title="saveTitle" value="enregistrer" title="enregistrer dans un fichier .txt">
+  <input type="button" class="bf" data-i18n="file" data-i18n-title="fileTitle" value="fichier" title="ouvrir un fichier .txt" onclick="document.getElementById('file-input').click();">
+  <input type="file" id="file-input" style="display:none;" accept=".txt" onchange="openFile(this)">
+  <input type="button" class="bf" onclick="alfa(' ')" data-i18n="space" value="espace">
+  <button type="button" class="bf" id="btnExpand" onclick="toggleExpand()" data-i18n="expand">déployer</button>
+  <input type="button" class="bf" id="theme-toggle" value="mode sombre">
+  <button type="button" id="btn-effa" class="effa" onclick="reset_all()" data-i18n-title="clearTitle" title="effacer">&#x2718;</button>
+  <div id="copymes" data-i18n="copiedMsg">&#x2705; copié dans le presse-papier&#x202F;!</div>
+  <div id="tooltip"></div>
+  <div class="espc"></div>
+  <div id="dynamic-keys" class="page-wrap"></div>
+</div>
+
+<div class="espb"></div>
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script src="js/keyboards.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('k') || 'francais';
+  const cfg = window.AKUMALANG_KEYBOARDS.getKeyboardConfig(slug);
+
+  const header = document.getElementById('akuma-header');
+  const titleEl = header ? header.querySelector('h1') : null;
+  const crumbEl = header ? header.querySelector('.akuma-breadcrumb') : null;
+  if (titleEl) titleEl.textContent = 'Clavier ' + cfg.name;
+  if (crumbEl) crumbEl.innerHTML = '<a href="index.html">Clavier</a> &gt; ' + cfg.name;
+  document.title = 'Clavier ' + cfg.name + ' • Akumalang';
+
+  const bar = document.getElementById('bar');
+  if (bar) {
+    bar.style.direction = cfg.rtl ? 'rtl' : 'ltr';
+    bar.style.fontFamily = cfg.rtl ? '"Noto Naskh Arabic", "Noto Sans", sans-serif' : '"Noto Sans", Verdana, Arial, sans-serif';
+  }
+
+  const container = document.getElementById('dynamic-keys');
+  if (container) {
+    if (cfg.rtl) container.classList.add('rtl');
+    const tokens = cfg.chars.trim().split(/\s+/);
+    tokens.forEach((ch) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'as';
+      wrap.style.margin = '0.2em';
+      const btn = document.createElement('input');
+      btn.type = 'button';
+      btn.className = 'bt';
+      btn.value = ch;
+      if (!cfg.rtl) btn.style.fontFamily = '"Noto Sans", Verdana, Arial, sans-serif';
+      btn.addEventListener('click', () => alfa(btn.value));
+      wrap.appendChild(btn);
+      container.appendChild(wrap);
+    });
+  }
+})();
+</script>
+</body>
+</html>

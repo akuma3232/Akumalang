@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculatrice en ligne • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Calculatrice en ligne" data-title-en="Online Calculator" data-crumb-fr="calculatrice" data-crumb-en="calculator"></header>
+
+<main class="page-wrap">
+  <div class="akuma-card" style="max-width:400px; margin:0 auto;">
+    <input type="text" id="calc-display" class="akuma-input" style="font-size:1.5rem; text-align:right; font-family:monospace; margin-bottom:0.75rem;" readonly value="0">
+    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:0.4rem;">
+      <button type="button" class="bf" onclick="calcAction('C')">C</button>
+      <button type="button" class="bf" onclick="calcAction('DEL')">⌫</button>
+      <button type="button" class="bf" onclick="calcAppend('(')">(</button>
+      <button type="button" class="bf" onclick="calcAppend(')')">)</button>
+      <button type="button" class="bf" onclick="calcAppend('7')">7</button>
+      <button type="button" class="bf" onclick="calcAppend('8')">8</button>
+      <button type="button" class="bf" onclick="calcAppend('9')">9</button>
+      <button type="button" class="bf" onclick="calcAppend('/')">÷</button>
+      <button type="button" class="bf" onclick="calcAppend('4')">4</button>
+      <button type="button" class="bf" onclick="calcAppend('5')">5</button>
+      <button type="button" class="bf" onclick="calcAppend('6')">6</button>
+      <button type="button" class="bf" onclick="calcAppend('*')">×</button>
+      <button type="button" class="bf" onclick="calcAppend('1')">1</button>
+      <button type="button" class="bf" onclick="calcAppend('2')">2</button>
+      <button type="button" class="bf" onclick="calcAppend('3')">3</button>
+      <button type="button" class="bf" onclick="calcAppend('-')">−</button>
+      <button type="button" class="bf" onclick="calcAppend('0')">0</button>
+      <button type="button" class="bf" onclick="calcAppend('.')">.</button>
+      <button type="button" class="bf" onclick="calcAction('=')">=</button>
+      <button type="button" class="bf" onclick="calcAppend('+')">+</button>
+      <button type="button" class="bf" onclick="calcFunc('sqrt')">√</button>
+      <button type="button" class="bf" onclick="calcFunc('sq')">x²</button>
+      <button type="button" class="bf" onclick="calcAppend(Math.PI.toFixed(6))">π</button>
+      <button type="button" class="bf" onclick="calcFunc('pct')">%</button>
+    </div>
+  </div>
+</main>
+
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script>
+(function () {
+  const disp = document.getElementById('calc-display');
+  let expr = '';
+
+  window.calcAppend = function (ch) {
+    expr += ch;
+    disp.value = expr;
+  };
+
+  window.calcAction = function (act) {
+    if (act === 'C') {
+      expr = '';
+      disp.value = '0';
+    } else if (act === 'DEL') {
+      expr = expr.slice(0, -1);
+      disp.value = expr || '0';
+    } else if (act === '=') {
+      if (!/^[0-9+\-*/().\s]+$/.test(expr)) {
+        disp.value = 'Erreur';
+        expr = '';
+        return;
+      }
+      try {
+        const res = Function('"use strict";return (' + expr + ')')();
+        expr = Number.isFinite(res) ? String(res) : '';
+        disp.value = expr || 'Erreur';
+      } catch (e) {
+        disp.value = 'Erreur';
+        expr = '';
+      }
+    }
+  };
+
+  window.calcFunc = function (fn) {
+    const val = parseFloat(disp.value);
+    if (Number.isNaN(val)) return;
+    let res = val;
+    if (fn === 'sqrt') res = val >= 0 ? Math.sqrt(val) : NaN;
+    if (fn === 'sq') res = val * val;
+    if (fn === 'pct') res = val / 100;
+    expr = Number.isFinite(res) ? String(res) : '';
+    disp.value = expr || 'Erreur';
+  };
+})();
+</script>
+</body>
+</html>

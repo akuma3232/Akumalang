@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clavier alphabet arabe (multilingue) • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/arabe.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+<script src="js/base.js"></script>
+<script src="js/copyres.js"></script>
+<script src="js/savetxt.js"></script>
+<script src="js/tooltip.js"></script>
+<script src="js/spell.js"></script>
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Clavier alphabet arabe étendu" data-title-en="Extended Arabic Script Keyboard" data-sub-ar="الحروف العربية الإضافية" data-crumb-fr="alphabets arabes" data-crumb-en="arabic scripts"></header>
+
+<div class="cg">
+  <span class="jf">&#x27A4;&#x202F;</span><a href="arabe.html" data-fr="clavier arabe" data-en="Arabic keyboard">clavier arabe</a>
+  <span class="jf">&#x27A4;&#x202F;</span><a href="index.html" data-fr="tous les claviers" data-en="all keyboards">tous les claviers</a>
+</div>
+<div class="esp"></div>
+
+<div class="center notranslate" translate="no">
+  <div class="supca">
+    <div class="entete">
+      <label for="curseur" data-i18n="sizeLabel">taille&#x202F;:</label>
+      <input type="range" id="curseur" min="1" max="3" step="0.1" value="1.8">
+    </div>
+    <div>
+      <select id="kb-select" class="bf" onchange="if(this.value && !this.disabled) location.href=this.value;"></select>
+    </div>
+    <div></div>
+  </div>
+  <div class="esp"></div>
+
+  <textarea autofocus autocomplete="off" spellcheck="false" id="bar" rows="4" class="cadr" lang="ar"></textarea>
+  <div class="esp"></div>
+  <input type="button" class="bf" onclick="copy()" data-i18n="copy" value="copier">
+  <input type="button" class="bf" onclick="savetext()" data-i18n="save" value="enregistrer">
+  <input type="button" class="bf" data-i18n="file" value="fichier" onclick="document.getElementById('file-input').click();">
+  <input type="file" id="file-input" style="display:none;" accept=".txt" onchange="openFile(this)">
+  <input type="button" class="bf" onclick="alfa(' ')" data-i18n="space" value="espace">
+  <button type="button" class="bf" id="btnExpand" onclick="toggleExpand()" data-i18n="expand">déployer</button>
+  <input type="button" class="bf" id="theme-toggle" value="mode sombre">
+  <button type="button" id="btn-effa" class="effa" onclick="reset_all()" data-i18n-title="clearTitle" title="effacer">&#x2718;</button>
+  <div id="copymes" data-i18n="copiedMsg">&#x2705; copié dans le presse-papier&#x202F;!</div>
+  <div id="tooltip"></div>
+  <div class="espc"></div>
+  <div id="ext-keys" class="rtl page-wrap"></div>
+</div>
+
+<div class="espb"></div>
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script src="js/keyboards.js"></script>
+<script>
+(function () {
+  const letters = 'ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي ء آ أ إ ؤ ئ ة ى پ چ ژ گ ک ی ڤ ڨ ڭ ٹ ڈ ڑ ں ہ ے ۆ ێ ڵ ڕ ە'.split(' ');
+  const el = document.getElementById('ext-keys');
+  letters.forEach((ch) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'as';
+    wrap.style.margin = '0.15em';
+    const btn = document.createElement('input');
+    btn.type = 'button';
+    btn.className = 'bt';
+    btn.value = ch;
+    btn.addEventListener('click', () => alfa(btn.value));
+    wrap.appendChild(btn);
+    el.appendChild(wrap);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversion en code morse • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/arabe.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+<script src="js/copyres.js"></script>
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Conversion en code morse" data-title-en="Morse Code Converter" data-crumb-fr="morse" data-crumb-en="morse"></header>
+
+<main class="page-wrap">
+  <div class="akuma-card">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
+      <div>
+        <label for="bar1"><strong data-fr="Texte" data-en="Text">Texte</strong></label>
+        <textarea id="bar1" rows="5" class="cadr" style="width:100%; direction:ltr; font-family:'Noto Sans', Verdana, Arial;" placeholder="SOS AKUMALANG"></textarea>
+        <div style="margin-top:0.4rem;">
+          <input type="button" class="bf" onclick="copy1()" data-i18n="copy" value="copier">
+        </div>
+      </div>
+      <div>
+        <label for="bar2"><strong data-fr="Code morse" data-en="Morse code">Code morse</strong></label>
+        <textarea id="bar2" rows="5" class="cadr" style="width:100%; direction:ltr; font-family:monospace;" placeholder="... --- ... / .- -.- ..- -- .- .-.. .- -. --."></textarea>
+        <div style="margin-top:0.4rem;">
+          <input type="button" class="bf" onclick="copy2()" data-i18n="copy" value="copier">
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:0.75rem;">
+      <button type="button" class="bf" onclick="reset_cnv()" data-fr="tout effacer" data-en="clear all">tout effacer</button>
+      <div id="copymes" data-i18n="copiedMsg">&#x2705; copié dans le presse-papier&#x202F;!</div>
+    </div>
+  </div>
+</main>
+
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script>
+(function () {
+  const MORSE = {
+    A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....',
+    I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.',
+    Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-',
+    Y: '-.--', Z: '--..',
+    '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-',
+    '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.',
+    '.': '.-.-.-', ',': '--..--', '?': '..--..', '/': '-..-.', '-': '-....-'
+  };
+  const REV = Object.fromEntries(Object.entries(MORSE).map(([k, v]) => [v, k]));
+
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+
+  bar1.addEventListener('input', () => {
+    const norm = bar1.value.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    bar2.value = norm.split(/\s+/).filter(Boolean).map((word) =>
+      Array.from(word).map((ch) => MORSE[ch] || ch).join(' ')
+    ).join(' / ');
+  });
+
+  bar2.addEventListener('input', () => {
+    bar1.value = bar2.value.trim().split(/\s*\/\s*/).map((word) =>
+      word.trim().split(/\s+/).map((code) => REV[code] || code).join('')
+    ).join(' ');
+  });
+})();
+</script>
+</body>
+</html>

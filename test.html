@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test en ligne : reconnaître les lettres • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Test en ligne" data-title-en="Letter Recognition Quiz" data-crumb-fr="test" data-crumb-en="quiz"></header>
+
+<main class="page-wrap">
+  <div class="akuma-card center">
+    <div style="margin-bottom:0.75rem; display:flex; flex-wrap:wrap; justify-content:center; gap:0.4rem;">
+      <a class="bf" href="test.html?lang=arabe">Arabe</a>
+      <a class="bf" href="test.html?lang=grec">Grec</a>
+      <a class="bf" href="test.html?lang=hiragana">Hiragana</a>
+      <a class="bf" href="test.html?lang=devanagari">Devanāgarī</a>
+    </div>
+    <p id="quiz-score">Score : 0 / 0</p>
+    <p data-fr="Quelle est cette lettre ?" data-en="Which character is this?">Quelle est cette lettre ?</p>
+    <div id="quiz-letter" class="quiz-letter"></div>
+    <p id="quiz-form" style="font-size:0.9rem; opacity:0.8;"></p>
+    <div id="quiz-options" class="quiz-options"></div>
+    <p id="quiz-feedback" style="min-height:1.5em; font-weight:600; margin-top:1rem;"></p>
+    <button type="button" class="bf" id="quiz-next" data-fr="lettre suivante" data-en="next character">lettre suivante</button>
+  </div>
+</main>
+
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script>
+(function () {
+  const SETS = {
+    arabe: {
+      title: 'Test : lettres arabes',
+      forms: ['isolée', 'initiale', 'médiane', 'finale'],
+      items: [
+        ['ʾalif', ['ا','ا','ـا','ـا']], ['bāʾ', ['ب','بـ','ـبـ','ـب']], ['tāʾ', ['ت','تـ','ـتـ','ـت']],
+        ['thāʾ', ['ث','ثـ','ـثـ','ـث']], ['jīm', ['ج','جـ','ـجـ','ـج']], ['ḥāʾ', ['ح','حـ','ـحـ','ـح']],
+        ['khāʾ', ['خ','خـ','ـخـ','ـخ']], ['dāl', ['د','د','ـد','ـد']], ['dhāl', ['ذ','ذ','ـذ','ـذ']],
+        ['rāʾ', ['ر','ر','ـر','ـر']], ['zāy', ['ز','ز','ـز','ـز']], ['sīn', ['س','سـ','ـسـ','ـس']],
+        ['shīn', ['ش','شـ','ـشـ','ـش']], ['ṣād', ['ص','صـ','ـصـ','ـص']], ['ḍād', ['ض','ضـ','ـضـ','ـض']],
+        ['ṭāʾ', ['ط','طـ','ـطـ','ـط']], ['ẓāʾ', ['ظ','ظـ','ـظـ','ـظ']], ['ʿayn', ['ع','عـ','ـعـ','ـع']],
+        ['ghayn', ['غ','غـ','ـغـ','ـغ']], ['fāʾ', ['ف','فـ','ـفـ','ـف']], ['qāf', ['ق','قـ','ـقـ','ـق']],
+        ['kāf', ['ك','كـ','ـكـ','ـك']], ['lām', ['ل','لـ','ـلـ','ـل']], ['mīm', ['م','مـ','ـمـ','ـم']],
+        ['nūn', ['ن','نـ','ـنـ','ـن']], ['hāʾ', ['ه','هـ','ـهـ','ـه']], ['wāw', ['و','و','ـو','ـو']],
+        ['yāʾ', ['ي','يـ','ـيـ','ـي']]
+      ]
+    },
+    grec: {
+      title: 'Test : alphabet grec',
+      forms: ['majuscule', 'minuscule'],
+      items: [
+        ['alpha', ['Α','α']], ['bêta', ['Β','β']], ['gamma', ['Γ','γ']], ['delta', ['Δ','δ']],
+        ['epsilon', ['Ε','ε']], ['zêta', ['Ζ','ζ']], ['êta', ['Η','η']], ['thêta', ['Θ','θ']],
+        ['iota', ['Ι','ι']], ['kappa', ['Κ','κ']], ['lambda', ['Λ','λ']], ['mu', ['Μ','μ']],
+        ['nu', ['Ν','ν']], ['xi', ['Ξ','ξ']], ['omicron', ['Ο','ο']], ['pi', ['Π','π']],
+        ['rhô', ['Ρ','ρ']], ['sigma', ['Σ','σ']], ['tau', ['Τ','τ']], ['upsilon', ['Υ','υ']],
+        ['phi', ['Φ','φ']], ['chi', ['Χ','χ']], ['psi', ['Ψ','ψ']], ['oméga', ['Ω','ω']]
+      ]
+    },
+    hiragana: {
+      title: 'Test : hiragana',
+      forms: ['hiragana'],
+      items: [
+        ['a',['あ']],['i',['い']],['u',['う']],['e',['え']],['o',['お']],
+        ['ka',['か']],['ki',['き']],['ku',['く']],['ke',['け']],['ko',['こ']],
+        ['sa',['さ']],['shi',['し']],['su',['す']],['se',['せ']],['so',['そ']],
+        ['ta',['た']],['chi',['ち']],['tsu',['つ']],['te',['て']],['to',['と']],
+        ['na',['な']],['ni',['に']],['nu',['ぬ']],['ne',['ね']],['no',['の']],
+        ['ha',['は']],['hi',['ひ']],['fu',['ふ']],['he',['へ']],['ho',['ほ']],
+        ['ma',['ま']],['mi',['み']],['mu',['む']],['me',['め']],['mo',['も']],
+        ['ya',['や']],['yu',['ゆ']],['yo',['よ']],['ra',['ら']],['ri',['り']],['ru',['る']],['re',['れ']],['ro',['ろ']],['wa',['わ']],['n',['ん']]
+      ]
+    },
+    devanagari: {
+      title: 'Test : devanāgarī',
+      forms: ['caractère'],
+      items: [
+        ['a',['अ']],['ā',['आ']],['i',['इ']],['ī',['ई']],['u',['उ']],['ū',['ऊ']],['e',['ए']],['o',['ओ']],
+        ['ka',['क']],['kha',['ख']],['ga',['ग']],['gha',['घ']],['ca',['च']],['ja',['ज']],['ta',['त']],['da',['द']],
+        ['na',['न']],['pa',['प']],['ba',['ब']],['ma',['म']],['ya',['य']],['ra',['र']],['la',['ल']],['va',['व']],['sa',['स']],['ha',['ह']]
+      ]
+    }
+  };
+
+  const langParam = (new URLSearchParams(window.location.search).get('lang') || 'arabe').toLowerCase();
+  const activeSet = SETS[langParam] || SETS.arabe;
+
+  const h1 = document.querySelector('#akuma-header h1');
+  if (h1) h1.textContent = activeSet.title;
+
+  let score = 0;
+  let total = 0;
+  let current = null;
+  let answered = false;
+
+  const scoreEl = document.getElementById('quiz-score');
+  const letterEl = document.getElementById('quiz-letter');
+  const formEl = document.getElementById('quiz-form');
+  const optionsEl = document.getElementById('quiz-options');
+  const feedbackEl = document.getElementById('quiz-feedback');
+  const nextBtn = document.getElementById('quiz-next');
+
+  function nextQuestion() {
+    answered = false;
+    feedbackEl.textContent = '';
+    const idx = Math.floor(Math.random() * activeSet.items.length);
+    current = activeSet.items[idx];
+    const formIdx = Math.floor(Math.random() * current[1].length);
+
+    letterEl.textContent = current[1][formIdx];
+    letterEl.style.fontFamily = langParam === 'arabe' ? '"Noto Naskh Arabic", serif' : '"Noto Sans", Verdana, Arial, sans-serif';
+    formEl.textContent = activeSet.forms.length > 1 ? ('Forme : ' + activeSet.forms[formIdx]) : '';
+
+    const choices = new Set([current[0]]);
+    while (choices.size < 4) {
+      choices.add(activeSet.items[Math.floor(Math.random() * activeSet.items.length)][0]);
+    }
+
+    optionsEl.innerHTML = '';
+    Array.from(choices).sort(() => Math.random() - 0.5).forEach((name) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bf';
+      btn.style.fontSize = '1.05rem';
+      btn.style.padding = '0.4rem 0.9rem';
+      btn.textContent = name;
+      btn.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        total += 1;
+        if (name === current[0]) {
+          score += 1;
+          feedbackEl.style.color = '#27AE60';
+          feedbackEl.textContent = 'Bravo ! ' + current[0];
+        } else {
+          feedbackEl.style.color = '#CC0033';
+          feedbackEl.textContent = 'Incorrect — réponse : ' + current[0];
+        }
+        scoreEl.textContent = 'Score : ' + score + ' / ' + total;
+      });
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  nextBtn.addEventListener('click', nextQuestion);
+  nextQuestion();
+})();
+</script>
+</body>
+</html>

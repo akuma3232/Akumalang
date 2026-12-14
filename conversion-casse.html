@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversion majuscules ↔ minuscules • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/arabe.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+<script src="js/copyres.js"></script>
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Conversion majuscules ↔ minuscules" data-title-en="Case Converter" data-crumb-fr="casse" data-crumb-en="case"></header>
+
+<main class="page-wrap">
+  <div class="akuma-card">
+    <p>
+      <label><input type="checkbox" id="turk-mode"> <span data-fr="Mode langues turques (i ↔ İ, ı ↔ I)" data-en="Turkish casing mode (i ↔ İ, ı ↔ I)">Mode langues turques (i ↔ İ, ı ↔ I)</span></label>
+    </p>
+    <textarea id="bar" rows="5" class="cadr" style="width:100%; direction:ltr; font-family:'Noto Sans', Verdana, Arial;" placeholder="Saisissez votre texte ici..."></textarea>
+    <div style="margin-top:0.65rem; display:flex; flex-wrap:wrap; gap:0.4rem;">
+      <button type="button" class="bf" onclick="convertCase('upper')" data-fr="MAJUSCULES" data-en="UPPERCASE">MAJUSCULES</button>
+      <button type="button" class="bf" onclick="convertCase('lower')" data-fr="minuscules" data-en="lowercase">minuscules</button>
+      <button type="button" class="bf" onclick="convertCase('title')" data-fr="Majuscule Initiale" data-en="Title Case">Majuscule Initiale</button>
+      <button type="button" class="bf" onclick="convertCase('invert')" data-fr="iNVERSER" data-en="iNVERT">iNVERSER</button>
+      <input type="button" class="bf" onclick="copy()" data-i18n="copy" value="copier">
+      <button type="button" class="bf" onclick="document.getElementById('bar').value='';" data-i18n-title="clearTitle" data-fr="effacer" data-en="clear">effacer</button>
+    </div>
+    <div id="copymes" data-i18n="copiedMsg">&#x2705; copié dans le presse-papier&#x202F;!</div>
+  </div>
+</main>
+
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const turkBox = document.getElementById('turk-mode');
+  if (params.get('mode') === 'turc') turkBox.checked = true;
+
+  window.convertCase = function (type) {
+    const el = document.getElementById('bar');
+    const locale = turkBox.checked ? 'tr-TR' : undefined;
+    const val = el.value;
+    if (type === 'upper') {
+      el.value = locale ? val.toLocaleUpperCase(locale) : val.toUpperCase();
+    } else if (type === 'lower') {
+      el.value = locale ? val.toLocaleLowerCase(locale) : val.toLowerCase();
+    } else if (type === 'title') {
+      const lower = locale ? val.toLocaleLowerCase(locale) : val.toLowerCase();
+      el.value = lower.replace(/(^|\s)(\S)/g, (_, sp, ch) => sp + (locale ? ch.toLocaleUpperCase(locale) : ch.toUpperCase()));
+    } else if (type === 'invert') {
+      el.value = Array.from(val).map((ch) => {
+        const up = locale ? ch.toLocaleUpperCase(locale) : ch.toUpperCase();
+        const lo = locale ? ch.toLocaleLowerCase(locale) : ch.toLowerCase();
+        return ch === up ? lo : up;
+      }).join('');
+    }
+  };
+})();
+</script>
+</body>
+</html>

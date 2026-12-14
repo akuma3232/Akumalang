@@ -1,0 +1,46 @@
+@font-face {
+  font-display: swap;
+  font-family: "Noto Naskh Arabic";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../font/noto-naskh-arabic-v44.woff2") format("woff2");
+}
+
+.bt,
+.bt:visited {
+  text-decoration: none;
+  cursor: pointer;
+  font-family: "Noto Naskh Arabic";
+  min-width: 1.2em;
+  font-size: 1.7em;
+  font-style: normal;
+  font-weight: normal;
+  color: #CC0033;
+  background-color: #E9E9E9;
+  border: 1px solid #666;
+  border-radius: 4px;
+}
+
+.bt:hover {
+  color: #0000FF;
+  background-color: #FFFF7D;
+}
+
+:root {
+  --size-car: 1.8rem;
+}
+
+.cadr {
+  font-size: var(--size-car);
+  font-family: "Noto Naskh Arabic";
+  direction: rtl;
+}
+
+.tabl tr {
+  vertical-align: top;
+}
+
+.tabl td {
+  padding-left: 1em;
+  white-space: nowrap;
+}

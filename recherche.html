@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Recherche" data-title-en="Search" data-crumb-fr="recherche" data-crumb-en="search"></header>
+
+<main class="page-wrap">
+  <div class="akuma-card">
+    <h2 data-fr="Rechercher sur Akumalang" data-en="Search Akumalang">Rechercher sur Akumalang</h2>
+    <input type="search" id="site-search" class="akuma-input" placeholder="Ex : arabe, conversion, dictionnaire, test, coran...">
+    <div id="search-results" class="akuma-grid" style="margin-top:1rem;"></div>
+  </div>
+</main>
+
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script src="js/keyboards.js"></script>
+<script>
+(function () {
+  const PAGES = [
+    { name: 'Clavier multilingue (Accueil)', url: 'index.html', tags: 'tous les claviers langues index' },
+    { name: 'Clavier arabe', url: 'arabe.html', tags: 'clavier arabe translitteration voyelles' },
+    { name: 'Conversion majuscules ↔ minuscules', url: 'conversion-casse.html', tags: 'casse majuscule minuscule turc' },
+    { name: 'Conversion en code morse', url: 'morse.html', tags: 'morse code' },
+    { name: 'Calendrier romain', url: 'calendrier-romain.html', tags: 'calendrier romain dates' },
+    { name: 'Calculatrice en ligne', url: 'calculatrice.html', tags: 'calculatrice maths' },
+    { name: 'Clavier arabe coranique', url: 'clavier-coranique.html', tags: 'coran tajwid waqf' },
+    { name: 'Clavier arabe latin', url: 'clavier-latin.html', tags: 'latin translitteration macron' },
+    { name: 'Clavier alphabet arabe étendu', url: 'clavier-alphabet-arabe.html', tags: 'persan ourdou pachto kurde' },
+    { name: 'Conversion arabe ↔ latin', url: 'conversion.html', tags: 'convertisseur translitteration' },
+    { name: 'Dictionnaire arabe', url: 'dictionnaire.html', tags: 'mots racines traduction' },
+    { name: 'Alphabet arabe', url: 'alphabet.html', tags: 'lettres formes prononciation' },
+    { name: 'Test de lettres arabes', url: 'test.html', tags: 'quiz apprendre reconnaitre' },
+    { name: 'Coran en ligne', url: 'coran.html', tags: 'sourates lecture versets' }
+  ];
+
+  const input = document.getElementById('site-search');
+  const results = document.getElementById('search-results');
+  const { CATALOG, getKeyboardUrl } = window.AKUMALANG_KEYBOARDS;
+
+  function render(query) {
+    const q = query.trim().toLowerCase();
+    const matchedPages = PAGES.filter((p) => !q || p.name.toLowerCase().includes(q) || p.tags.includes(q));
+    const matchedKbs = CATALOG.filter(([slug, name]) => !q || name.toLowerCase().includes(q) || slug.includes(q))
+      .slice(0, q ? 40 : 12)
+      .map(([slug, name]) => ({ name: 'Clavier : ' + name, url: getKeyboardUrl(slug) }));
+
+    results.innerHTML = '';
+    [...matchedPages, ...matchedKbs].forEach((item) => {
+      const a = document.createElement('a');
+      a.className = 'akuma-tile';
+      a.href = item.url;
+      a.textContent = item.name;
+      results.appendChild(a);
+    });
+  }
+
+  input.addEventListener('input', () => render(input.value));
+  render('');
+})();
+</script>
+</body>
+</html>

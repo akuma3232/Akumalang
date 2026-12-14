@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clavier arabe latin (translittération) • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/style6.css" rel="stylesheet">
+<link href="css/arabe.css" rel="stylesheet">
+<link href="css/akumalang.css" rel="stylesheet">
+<script src="js/base.js"></script>
+<script src="js/copyres.js"></script>
+<script src="js/savetxt.js"></script>
+<script src="js/tooltip.js"></script>
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Clavier arabe translittéré" data-title-en="Arabic Latin Transliteration Keyboard" data-crumb-fr="arabe latin" data-crumb-en="arabic latin"></header>
+
+<div class="cg">
+  <span class="jf">&#x27A4;&#x202F;</span><a href="arabe.html" data-fr="clavier arabe" data-en="Arabic keyboard">clavier arabe</a>
+  <span class="jf">&#x27A4;&#x202F;</span><a href="conversion.html" data-i18n="conversion">conversion</a>
+  <span class="jf">&#x27A4;&#x202F;</span><a href="dictionnaire.html" data-i18n="arabicDict">dictionnaire arabe</a>
+</div>
+<div class="esp"></div>
+
+<div class="center notranslate" translate="no">
+  <div class="supca">
+    <div class="entete">
+      <label for="curseur" data-i18n="sizeLabel">taille&#x202F;:</label>
+      <input type="range" id="curseur" min="1" max="3" step="0.1" value="1.8">
+    </div>
+    <div>
+      <select id="kb-select" class="bf" onchange="if(this.value && !this.disabled) location.href=this.value;"></select>
+    </div>
+    <div></div>
+  </div>
+  <div class="esp"></div>
+
+  <textarea autofocus autocomplete="off" spellcheck="false" id="bar" rows="4" class="cadr" style="direction:ltr; font-family:'Noto Sans', Verdana, Arial;"></textarea>
+  <div class="esp"></div>
+  <input type="button" class="bf" onclick="copy()" data-i18n="copy" value="copier">
+  <input type="button" class="bf" onclick="savetext()" data-i18n="save" value="enregistrer">
+  <input type="button" class="bf" data-i18n="file" value="fichier" onclick="document.getElementById('file-input').click();">
+  <input type="file" id="file-input" style="display:none;" accept=".txt" onchange="openFile(this)">
+  <input type="button" class="bf" onclick="alfa(' ')" data-i18n="space" value="espace">
+  <button type="button" class="bf" id="btnExpand" onclick="toggleExpand()" data-i18n="expand">déployer</button>
+  <input type="button" class="bf" id="theme-toggle" value="mode sombre">
+  <button type="button" id="btn-effa" class="effa" onclick="reset_all()" data-i18n-title="clearTitle" title="effacer">&#x2718;</button>
+  <div id="copymes" data-i18n="copiedMsg">&#x2705; copié dans le presse-papier&#x202F;!</div>
+  <div id="tooltip"></div>
+  <div class="espc"></div>
+
+  <div class="page-wrap">
+    <div id="latin-keys"></div>
+  </div>
+</div>
+
+<div class="espb"></div>
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script src="js/keyboards.js"></script>
+<script>
+(function () {
+  const keys = [
+    ['ā', 'alif / a long'], ['ī', 'yāʾ / i long'], ['ū', 'wāw / u long'], ['ē', 'e long'], ['ō', 'o long'],
+    ['ʾ', 'hamza'], ['ʿ', 'ʿayn'], ['ḥ', 'ḥāʾ'], ['ḫ', 'khāʾ (DIN)'], ['ẖ', 'khāʾ'],
+    ['ṯ', 'thāʾ'], ['ḏ', 'dhāl'], ['š', 'shīn'], ['ǧ', 'jīm'], ['ġ', 'ghayn'],
+    ['ṣ', 'ṣād'], ['ḍ', 'ḍād'], ['ṭ', 'ṭāʾ'], ['ẓ', 'ẓāʾ'], ['ẗ', 'tāʾ marbūṭa'],
+    ['Ā', 'A long majuscule'], ['Ī', 'I long majuscule'], ['Ū', 'U long majuscule'],
+    ['Ḥ', 'Ḥāʾ majuscule'], ['Ṣ', 'Ṣād majuscule'], ['Ḍ', 'Ḍād majuscule'],
+    ['Ṭ', 'Ṭāʾ majuscule'], ['Ẓ', 'Ẓāʾ majuscule'], ['Š', 'Shīn majuscule'],
+    ['Ǧ', 'Jīm majuscule'], ['Ġ', 'Ghayn majuscule'], ['Ṯ', 'Thāʾ majuscule'], ['Ḏ', 'Dhāl majuscule']
+  ];
+  const container = document.getElementById('latin-keys');
+  keys.forEach(([ch, tip]) => {
+    const div = document.createElement('div');
+    div.className = 'as';
+    div.style.margin = '0.2em';
+    const btn = document.createElement('input');
+    btn.type = 'button';
+    btn.className = 'bt';
+    btn.style.fontFamily = '"Noto Sans", Verdana, Arial';
+    btn.value = ch;
+    btn.title = tip;
+    btn.addEventListener('click', () => alfa(btn.value));
+    div.appendChild(btn);
+    container.appendChild(div);
+  });
+})();
+</script>
+</body>
+</html>
