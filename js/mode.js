@@ -11,10 +11,17 @@
 
   function updateThemeUI(isDark) {
     const isEn = getLang() === 'en';
+    const toggleButton = document.getElementById('theme-toggle');
+    const headerSwitch = document.getElementById('header-theme-switch');
     if (toggleButton) {
-      toggleButton.value = isDark
+      const nextText = isDark
         ? (isEn ? 'Light mode' : 'mode clair')
         : (isEn ? 'Dark mode' : 'mode sombre');
+      if (toggleButton.tagName === 'INPUT') {
+        toggleButton.value = nextText;
+      } else {
+        toggleButton.textContent = nextText;
+      }
     }
     if (headerSwitch) {
       headerSwitch.setAttribute('aria-checked', String(!isDark));
@@ -31,8 +38,10 @@
   }
 
   function setTheme(isDark) {
+    const themeName = isDark ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', themeName);
     body.classList.toggle('dark-theme', isDark);
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    localStorage.setItem('theme', themeName);
     updateThemeUI(isDark);
   }
 
@@ -53,34 +62,55 @@
 
   setTheme(currentTheme === 'dark');
 
-  if (toggleButton) {
-    toggleButton.addEventListener('click', () => {
-      setTheme(!body.classList.contains('dark-theme'));
-    });
-  }
-
-  if (headerSwitch) {
-    headerSwitch.addEventListener('click', () => {
-      setTheme(!body.classList.contains('dark-theme'));
-    });
-  }
-
-  // Font size slider
-  const curseur = document.getElementById('curseur');
-  const racine = document.documentElement;
-  const STORAGE_KEY = 'clavier_taille_caracteres';
-
-  if (curseur) {
-    const valeurSauvegardee = localStorage.getItem(STORAGE_KEY);
-    if (valeurSauvegardee) {
-      racine.style.setProperty('--size-car', valeurSauvegardee + 'rem');
-      curseur.value = valeurSauvegardee;
+  function bindThemeControls() {
+    const btn = document.getElementById('theme-toggle');
+    if (btn && btn.dataset.themeBound !== '1') {
+      btn.dataset.themeBound = '1';
+      btn.addEventListener('click', () => {
+        setTheme(!body.classList.contains('dark-theme'));
+      });
     }
-
-    curseur.addEventListener('input', (evenement) => {
-      const nouvelleTaille = evenement.target.value;
-      racine.style.setProperty('--size-car', nouvelleTaille + 'rem');
-      localStorage.setItem(STORAGE_KEY, nouvelleTaille);
-    });
+    const sw = document.getElementById('header-theme-switch');
+    if (sw && sw.dataset.themeBound !== '1') {
+      sw.dataset.themeBound = '1';
+      sw.addEventListener('click', () => {
+        setTheme(!body.classList.contains('dark-theme'));
+      });
+    }
+    updateThemeUI(body.classList.contains('dark-theme'));
   }
+
+  function bindFontSlider() {
+    const slider = document.getElementById('curseur');
+    const badge = document.getElementById('size-badge');
+    const racine = document.documentElement;
+    const STORAGE_KEY = 'clavier_taille_caracteres';
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      racine.style.setProperty('--size-car', saved + 'rem');
+    }
+    if (badge) {
+      badge.textContent = (saved || (slider ? slider.value : '1.8')) + ' rem';
+    }
+    if (slider) {
+      if (saved) slider.value = saved;
+      if (slider.dataset.sliderBound !== '1') {
+        slider.dataset.sliderBound = '1';
+        slider.addEventListener('input', (evenement) => {
+          const nouvelleTaille = evenement.target.value;
+          racine.style.setProperty('--size-car', nouvelleTaille + 'rem');
+          localStorage.setItem(STORAGE_KEY, nouvelleTaille);
+          if (badge) badge.textContent = nouvelleTaille + ' rem';
+        });
+      }
+    }
+  }
+
+  window.bindAkumalangModeControls = function () {
+    bindThemeControls();
+    bindFontSlider();
+  };
+
+  bindThemeControls();
+  bindFontSlider();
 })();

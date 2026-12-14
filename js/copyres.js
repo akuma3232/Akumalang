@@ -16,11 +16,13 @@ function toggleExpand() {
     
     if (isExpanded) {
         // Mode replier / collapse
-        btn.innerHTML = isEn ? "Collapse" : "replier"; 
+        btn.innerHTML = isEn ? "Collapse" : "replier";
+        btn.setAttribute('aria-expanded', 'true');
         autoResize(); 
     } else {
         // Mode déployer / expand
         btn.innerHTML = isEn ? "Expand" : "déployer";
+        btn.setAttribute('aria-expanded', 'false');
         // Nettoyage complet pour revenir au CSS/HTML pur
         input.style.removeProperty('height'); 
     }
@@ -79,6 +81,10 @@ window.addEventListener('DOMContentLoaded', bindAkumalangTextarea);
         // Optionnel: restaurer la sélection
         saisieField.setSelectionRange(text.length, text.length);
         saisieField.blur();
+      }
+
+      if (window.AKUMALANG_FEATURES && typeof window.AKUMALANG_FEATURES.saveHistorySnippet === 'function') {
+        window.AKUMALANG_FEATURES.saveHistorySnippet(text);
       }
 
       // Message “copié”
@@ -193,6 +199,7 @@ function reset_all() {
     isExpanded = false; 
     if (btnExp) {
         btnExp.innerHTML = txtExpand;
+        btnExp.setAttribute('aria-expanded', 'false');
     }
 
     // Réinitialisation des modules spécifiques (Grec, Latin, Arabe, Chinois)

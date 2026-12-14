@@ -5,22 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nouveautés • Akumalang</title>
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-<link href="css/style6.css" rel="stylesheet">
 <link href="css/akumalang.css" rel="stylesheet">
 </head>
 <body>
 <header id="akuma-header" data-title-fr="Nouveautés" data-title-en="What's New" data-crumb-fr="nouveautés" data-crumb-en="news"></header>
 
 <main class="page-wrap">
-  <div class="akuma-card">
-    <h2 data-fr="Mises à jour Akumalang" data-en="Akumalang Updates">Mises à jour Akumalang</h2>
-    <ul>
-      <li><strong>Clavier arabe coranique</strong> — signes de pause (waqf), alif suscrit et ornements disponibles sur <a href="clavier-coranique.html">clavier-coranique.html</a>.</li>
-      <li><strong>Convertisseur arabe ↔ latin</strong> — conversion instantanée bidirectionnelle sur <a href="conversion.html">conversion.html</a>.</li>
-      <li><strong>Test interactif</strong> — entraînement à la reconnaissance des 28 lettres arabes dans leurs 4 formes sur <a href="test.html">test.html</a>.</li>
-      <li><strong>Mode clair / sombre</strong> — interrupteur clair/sombre synchronisé sur toutes les pages.</li>
+  <section class="akuma-card" aria-labelledby="news-langs-heading">
+    <h2 id="news-langs-heading" class="akuma-section-title" data-fr="Nouvelles langues ajoutées" data-en="Newly Added Languages">Nouvelles langues ajoutées</h2>
+    <div class="akuma-grid">
+      <a class="akuma-tile" href="clavier.html?k=emoji"><strong>Émoji</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Décembre 2026</span></a>
+      <a class="akuma-tile" href="clavier.html?k=elbasan"><strong>Albanais (elbasan)</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Novembre 2026</span></a>
+      <a class="akuma-tile" href="clavier.html?k=live"><strong>Live</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Octobre 2026</span></a>
+      <a class="akuma-tile" href="clavier.html?k=mandeen"><strong>Mandéen</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Octobre 2026</span></a>
+      <a class="akuma-tile" href="clavier.html?k=tangoute"><strong>Tangoute</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Octobre 2026</span></a>
+      <a class="akuma-tile" href="clavier.html?k=wu"><strong>Wu</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Octobre 2026</span></a>
+      <a class="akuma-tile" href="clavier.html?k=sindhi_devanagari"><strong>Sindhi devanāgarī</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Août 2026</span></a>
+      <a class="akuma-tile" href="clavier.html?k=khudabadi"><strong>Sindhi khudabadi</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Août 2026</span></a>
+      <a class="akuma-tile" href="clavier.html?k=yi"><strong>Yi (nuosu)</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Août 2026</span></a>
+      <a class="akuma-tile" href="clavier.html?k=etrusque"><strong>Étrusque</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Juillet 2026</span></a>
+      <a class="akuma-tile" href="clavier.html?k=nushu"><strong>Nüshu</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Juillet 2026</span></a>
+      <a class="akuma-tile" href="clavier.html?k=palmyre"><strong>Palmyrénien</strong> <span class="akuma-meta-line" style="display:block; margin-top:0.2rem;">Avril 2026</span></a>
+    </div>
+  </section>
+
+  <section class="akuma-card" aria-labelledby="news-features-heading">
+    <h2 id="news-features-heading" class="akuma-section-title" data-fr="Nouvelles fonctionnalités" data-en="New Features">Nouvelles fonctionnalités</h2>
+    <ul class="akuma-news-list">
+      <li><strong>Palette de commandes globale (Ctrl+K / ⌘K)</strong> — recherchez et ouvrez n’importe lequel des 240+ claviers et outils depuis n’importe quelle page.</li>
+      <li><strong>Favoris épinglés &amp; claviers récents</strong> — épinglez vos claviers favoris (☆ / ★) et retrouvez vos accès récents dès l’accueil.</li>
+      <li><strong>Sauvegarde automatique des brouillons &amp; historique</strong> — votre saisie reste mémorisée par clavier et les textes copiés restent accessibles dans l’historique.</li>
+      <li><strong>Contrôles bidirectionnels (RTL/LTR) &amp; marques Unicode</strong> — bascule RTL/LTR et insertion directe des marques RLM, LRM, ZWJ et ZWNJ.</li>
+      <li><strong>Prononciation vocale (Web Speech)</strong> — bouton 🔊 Écouter sur les claviers, le dictionnaire, l’alphabet et les tests.</li>
+      <li><strong>Inspecteur de formes arabes en direct</strong> — visualisation immédiate des formes isolée, initiale, médiane et finale du mot en cours de frappe.</li>
+      <li><strong>Convertisseur Arabizi (3, 7, 5) ↔ Arabe</strong> — conversion bidirectionnelle sur <a href="conversion.html?lang=arabizi">conversion.html?lang=arabizi</a>.</li>
+      <li><strong>Inspecteur Unicode &amp; Codepoints</strong> — analyse U+XXXX, octets UTF-8, bloc Unicode et entités HTML sur <a href="unicode.html">unicode.html</a>.</li>
+      <li><strong>Liens de partage pré-remplis</strong> — partagez un clavier ou convertisseur avec votre texte encodé directement dans l’URL.</li>
+      <li><strong>Dictionnaire personnalisable &amp; import/export</strong> — ajoutez vos propres mots et exportez ou importez votre lexique en JSON/TXT sur <a href="dictionnaire.html">dictionnaire.html</a>.</li>
+      <li><strong>Quiz élargi (8 écritures) &amp; Cartes mémoire</strong> — ajout du cyrillique, hébreu, katakana et hangul, mode Flashcards, meilleur score et série quotidienne sur <a href="test.html">test.html</a>.</li>
+      <li><strong>Interface moderne sur une page</strong> — thème clair/sombre synchronisé, interface bilingue FR/EN, infobulles ancrées et menus déroulants stables.</li>
     </ul>
-  </div>
+  </section>
 </main>
 
 <footer id="akuma-footer"></footer>

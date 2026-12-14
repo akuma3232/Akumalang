@@ -80,20 +80,20 @@ function processFile(file) {
 document.addEventListener('dragover', function(e) {
     if (e.target.id === 'bar') {
         e.preventDefault();
-        e.target.style.backgroundColor = "#f0f8ff";
+        e.target.classList.add('is-dragover');
     }
 }, false);
 
 document.addEventListener('dragleave', function(e) {
     if (e.target.id === 'bar') {
-        e.target.style.backgroundColor = "";
+        e.target.classList.remove('is-dragover');
     }
 }, false);
 
 document.addEventListener('drop', function(e) {
     if (e.target.id === 'bar') {
         e.preventDefault();
-        e.target.style.backgroundColor = "";
+        e.target.classList.remove('is-dragover');
         processFile(e.dataTransfer.files[0]);
     }
 }, false);

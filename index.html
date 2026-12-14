@@ -7,43 +7,83 @@
 <meta name="description" content="Pour écrire un texte dans plus de 200 langues et alphabets. Caractères spéciaux, accents, et anciennes écritures">
 <meta name="Keywords" content="clavier, multilingue, akumalang">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-<link href="css/style6.css" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('theme');
+    if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <link href="css/akumalang.css" rel="stylesheet">
-<style>
-.pa-index { margin-left:20%; }
-.col-kbindex { margin-left:14%; margin-right:6%; }
-.col-kbindex p { margin:0.1em 0 0.1em 0; }
-#liste-resultats p { line-height:1.6em; margin:0; padding:0; }
-#liste-resultats a { color: var(--color-x); text-decoration: none; }
-#liste-resultats a:hover { color: #DD0000; text-decoration: underline; }
-.die { display:table-cell; padding-right: 1.5em; }
-.dif { display:table-cell; }
-.ajax_search { padding-left: 4em; font-size:0.8em; }
-@media screen and (max-width:720px) {
-  .pa-index { margin-left:0; }
-  .die { padding-right: 0.5em; }
-}
-</style>
+<script src="js/base.js"></script>
+<script defer src="js/car_ar.js"></script>
+<script src="js/copyres.js"></script>
+<script src="js/savetxt.js"></script>
+<script src="js/tooltip.js"></script>
+<script src="js/spell.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content" data-fr="Aller au contenu principal" data-en="Skip to main content">Aller au contenu principal</a>
 <header id="akuma-header" data-title-fr="Clavier multilingue" data-title-en="Multilingual Keyboard" data-crumb-fr="" data-crumb-en=""></header>
 
-<div class="cg"><span class="jf">&#x27A4;&#x202F;</span><a href="dictionnaire.html" data-fr="dictionnaires" data-en="dictionaries">dictionnaires</a></div>
-<div class="pa-index">
-  <p class="ajax_search" data-fr="écrire un mot-clé et sélectionner une page :" data-en="type a keyword and select a page:">écrire un mot-clé et sélectionner une page&#x202F;:</p>
-  <form name="f" onsubmit="return false;">
-    <div class="die"><button type="button" class="effb" id="clear-search" title="effacer">&#x2718;</button></div>
-    <div class="dif">
-      <input autofocus autocomplete="off" type="text" name="q" class="iptb" id="champ-recherche">
-      <div class="esph"></div>
-      <div id="liste-resultats"></div>
+<main id="main-content" tabindex="-1">
+<div id="spa-view" hidden></div>
+<div id="home-view">
+<section class="akuma-hero" aria-labelledby="hero-title">
+  <div class="akuma-hero-top">
+    <div class="akuma-hero-badges">
+      <span class="akuma-hero-eyebrow" data-fr="240+ alphabets & outils" data-en="240+ alphabets & tools">240+ alphabets &amp; outils</span>
+      <button type="button" class="akuma-guide-trigger" id="open-guide-dialog" data-fr="Guide rapide" data-en="Quick guide">Guide rapide</button>
     </div>
-  </form>
+    <h2 id="hero-title" class="akuma-hero-title" data-fr="Écrivez dans toutes les écritures du monde" data-en="Type in every script of the world">Écrivez dans toutes les écritures du monde</h2>
+    <p class="akuma-hero-sub" data-fr="Claviers virtuels, translittération en direct, convertisseurs et dictionnaire — sans quitter la page." data-en="Virtual keyboards, live transliteration, converters, and dictionary — all in one single page.">Claviers virtuels, translittération en direct, convertisseurs et dictionnaire — sans quitter la page.</p>
+  </div>
+  <div class="pa-index">
+    <form name="f" role="search" onsubmit="return false;">
+      <div class="uiverse-search-wrap">
+        <div class="akuma-search-row">
+          <span class="akuma-search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <div class="dif">
+            <label for="champ-recherche" class="sr-only" data-fr="Rechercher une langue ou un outil" data-en="Search a language or tool">Rechercher une langue ou un outil</label>
+            <input autofocus autocomplete="off" type="text" name="q" class="iptb" id="champ-recherche" aria-controls="liste-resultats" placeholder="Rechercher une langue ou un outil (ex : arabe, grec, morse, russe...)">
+          </div>
+          <div class="die"><button type="button" class="effb" id="clear-search" title="effacer" aria-label="Effacer la recherche"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        </div>
+      </div>
+      <div id="liste-resultats" aria-live="polite" hidden></div>
+    </form>
+  </div>
+  <div id="home-pins-recents" hidden></div>
+  <div class="akuma-quick-grid">
+    <a class="akuma-quick-card" href="arabe.html"><span class="akuma-quick-glyph" lang="ar">ع</span><span class="akuma-quick-label" data-fr="Clavier arabe" data-en="Arabic Keyboard">Clavier arabe</span></a>
+    <a class="akuma-quick-card" href="clavier-latin.html"><span class="akuma-quick-glyph">ā</span><span class="akuma-quick-label" data-fr="Arabe latin" data-en="Arabic Latin">Arabe latin</span></a>
+    <a class="akuma-quick-card" href="clavier-alphabet-arabe.html"><span class="akuma-quick-glyph" lang="ar">پ</span><span class="akuma-quick-label" data-fr="Arabe étendu" data-en="Extended Arabic">Arabe étendu</span></a>
+    <a class="akuma-quick-card" href="conversion.html"><span class="akuma-quick-glyph">⇄</span><span class="akuma-quick-label" data-fr="Conversion" data-en="Converter">Conversion</span></a>
+    <a class="akuma-quick-card" href="dictionnaire.html"><span class="akuma-quick-glyph" lang="ar">ق</span><span class="akuma-quick-label" data-fr="Dictionnaire" data-en="Dictionary">Dictionnaire</span></a>
+    <a class="akuma-quick-card" href="alphabet.html"><span class="akuma-quick-glyph" lang="ar">أ</span><span class="akuma-quick-label" data-fr="Alphabet arabe" data-en="Arabic Alphabet">Alphabet arabe</span></a>
+    <a class="akuma-quick-card" href="test.html?lang=arabe"><span class="akuma-quick-glyph">✓</span><span class="akuma-quick-label" data-fr="Test en ligne" data-en="Quiz">Test en ligne</span></a>
+    <a class="akuma-quick-card" href="morse.html"><span class="akuma-quick-glyph">•••</span><span class="akuma-quick-label" data-fr="Code morse" data-en="Morse Code">Code morse</span></a>
+  </div>
+</section>
+
+<section class="reveal" aria-labelledby="alphabets-title">
+<div class="akuma-section-head">
+  <div class="akuma-section-title-group">
+    <h2 id="alphabets-title" class="sta">Alphabets</h2>
+    <span class="akuma-count-pill" id="kb-filter-count" aria-live="polite"></span>
+  </div>
+  <div class="akuma-filter-tabs" id="kb-category-tabs" role="tablist" aria-label="Filtrer les alphabets">
+    <button type="button" role="tab" aria-selected="true" tabindex="0" class="akuma-tab active" data-cat="all" data-fr="Tous" data-en="All">Tous</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" class="akuma-tab" data-cat="arabic" data-fr="Arabe & dérivés" data-en="Arabic scripts">Arabe &amp; dérivés</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" class="akuma-tab" data-cat="cyrillic" data-fr="Cyrillique" data-en="Cyrillic">Cyrillique</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" class="akuma-tab" data-cat="asia" data-fr="Asie" data-en="Asia">Asie</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" class="akuma-tab" data-cat="ancient" data-fr="Écritures anciennes" data-en="Ancient scripts">Écritures anciennes</button>
+  </div>
 </div>
-
-<div class="espd"></div>
-
-<h2 class="sta">Alphabets</h2>
 <div class="col-kbindex">
 <p><a class="lien" href="clavier.html?k=api">alphabet phonétique international (API)</a> </p>
 <p><a class="lien" href="clavier.html?k=latin_alphabet">alphabet latin pour toutes les langues</a> </p> 
@@ -51,7 +91,6 @@
 <p><a class="lien" href="clavier-alphabet-arabe.html">alphabet arabe pour toutes les langues</a> </p>
 <p><a class="lien" href="clavier.html?k=diacritiques">diacritiques</a> </p> 
 </div>
-<br>
 <div class="col-kb">
 <p><a class="lien" href="clavier.html?k=abkhaze">abkhaze</a> </p>
 <p><a class="lien" href="clavier.html?k=albanais">albanais</a></p>
@@ -63,7 +102,6 @@
 <p><a class="lien" href="clavier.html?k=anatolien">anatolien (hiéroglyphes)</a> </p>
 <p><a class="lien" href="clavier.html?k=anglais">anglais (ancien)</a></p>
 <p><a class="lien" href="arabe.html">arabe</a></p>
-<p><a class="lien" href="clavier-coranique.html">arabe coranique</a> <a title="août 2026" class="new" href="nouveautes.html">NOUVEAU</a> </p>
 <p><a class="lien" href="clavier-latin.html">arabe (latin)</a></p>
 <p><a class="lien" href="clavier.html?k=arabique_nord">arabique (nord)</a> </p>
 <p><a class="lien" href="clavier.html?k=arabique_sud">arabique (sud)</a> </p>
@@ -303,92 +341,171 @@
 
 </div>
 
-<div class="espc"></div>
-<div class="pa">
-<a href="clavier.html?k=braille" class="lien">braille</a><br>
-<a href="clavier.html?k=emoji" class="lien">émoji</a> <a title="décembre 2026" class="new" href="nouveautes.html">NOUVEAU</a>
+<div class="col-kb col-kb-extra">
+  <p><a href="clavier.html?k=braille" class="lien">braille</a></p>
+  <p><a href="clavier.html?k=emoji" class="lien">émoji</a> <a title="décembre 2026" class="new" href="nouveautes.html">NOUVEAU</a></p>
 </div>
-<h2 class="st">Conversion</h2>
-<div class="pa">
-<a class="lien" href="conversion-casse.html">conversion majuscules &#x2194; minuscules&#x202F;: tous les alphabets</a> + 
-<a class="lien" href="conversion-casse.html?mode=turc">langues turques</a> 
-<br>
-<br>
-<a class="lien" href="morse.html">conversion en morse &amp; code morse</a> 
+</section>
+
+<section class="reveal" aria-labelledby="conversion-title">
+<h2 id="conversion-title" class="st">Conversion</h2>
+<div class="akuma-section-card">
+  <div class="akuma-chip-list">
+    <a class="akuma-chip" href="conversion-casse.html">Majuscules &#x2194; minuscules</a>
+    <a class="akuma-chip" href="conversion-casse.html?mode=turc">Casse (langues turques)</a>
+    <a class="akuma-chip" href="morse.html">Code morse &#x2194; texte</a>
+  </div>
+  <p class="akuma-group-label" data-fr="Conversion en alphabet latin :" data-en="Convert to Latin script:">Conversion en alphabet latin&#x202F;:</p>
+  <div class="akuma-chip-list">
+    <a class="akuma-chip" href="conversion.html?lang=arabizi">arabizi (3, 7, 5)</a>
+    <a class="akuma-chip" href="conversion.html">arabe</a>
+    <a class="akuma-chip" href="conversion.html?lang=russe">russe</a>
+    <a class="akuma-chip" href="conversion.html?lang=ukrainien">ukrainien</a>
+    <a class="akuma-chip" href="conversion.html?lang=bulgare">bulgare</a>
+    <a class="akuma-chip" href="conversion.html?lang=serbe">serbe</a>
+    <a class="akuma-chip" href="conversion.html?lang=bielorusse">biélorusse</a>
+    <a class="akuma-chip" href="conversion.html?lang=macedonien">macédonien</a>
+    <a class="akuma-chip" href="conversion.html?lang=azeri">azéri</a>
+    <a class="akuma-chip" href="conversion.html?lang=kazakh">kazakh</a>
+    <a class="akuma-chip" href="conversion.html?lang=mongol">mongol</a>
+    <a class="akuma-chip" href="conversion.html?lang=ouzbek">ouzbek</a>
+    <a class="akuma-chip" href="conversion.html?lang=tadjik">tadjik</a>
+    <a class="akuma-chip" href="conversion.html?lang=turkmen">turkmen</a>
+    <a class="akuma-chip" href="conversion.html?lang=grec">grec ancien</a>
+    <a class="akuma-chip" href="conversion.html?lang=grec_moderne">grec moderne</a>
+    <a class="akuma-chip" href="conversion.html?lang=armenien">arménien</a>
+    <a class="akuma-chip" href="conversion.html?lang=georgien">géorgien</a>
+    <a class="akuma-chip" href="conversion.html?lang=mingrelien">mingrélien</a>
+    <a class="akuma-chip" href="conversion.html?lang=albanais">albanais</a>
+    <a class="akuma-chip" href="conversion.html?lang=hiragana">japonais hiragana</a>
+    <a class="akuma-chip" href="conversion.html?lang=katakana">japonais katakana</a>
+    <a class="akuma-chip" href="conversion.html?lang=coreen">coréen (hangeul)</a>
+    <a class="akuma-chip" href="conversion.html?lang=amharique">amharique</a>
+    <a class="akuma-chip" href="conversion.html?lang=yiddish">yiddish</a>
+    <a class="akuma-chip" href="conversion.html?lang=kurde">kurde (arabe)</a>
+    <a class="akuma-chip" href="conversion.html?lang=sanskrit">sanskrit (devanāgarī)</a>
+    <a class="akuma-chip" href="conversion.html?lang=meitei">meitei</a>
+    <a class="akuma-chip" href="conversion.html?lang=avestique">avestique</a>
+    <a class="akuma-chip" href="conversion.html?lang=ol_chiki">santali (ol chiki)</a>
+    <a class="akuma-chip" href="conversion.html?lang=tsalagi">cherokee</a>
+    <a class="akuma-chip" href="conversion.html?lang=adlam">peul (adlam)</a>
+    <a class="akuma-chip" href="conversion.html?lang=inuktitut">inuktitut</a>
+    <a class="akuma-chip" href="conversion.html?lang=nunavik">nunavik</a>
+    <a class="akuma-chip" href="conversion.html?lang=pinyin">chinois pinyin</a>
+    <a class="akuma-chip" href="conversion.html?lang=chinois">chinois simplifié/trad.</a>
+    <a class="akuma-chip" href="conversion.html?lang=nushu">nüshu</a>
+    <a class="akuma-chip" href="conversion.html?lang=yi">yi</a>
+    <a class="akuma-chip" href="conversion.html?lang=braille">braille</a>
+  </div>
 </div>
-<div class="espb"></div>
-<p class="pp">Conversion en alphabet latin&#x202F;:</p>
-<div class="pa">
-<p><a href="conversion.html?lang=azeri" class="lien">azéri</a> | <a href="conversion.html?lang=bielorusse" class="lien">biélorusse</a> | <a href="conversion.html?lang=bulgare" class="lien">bulgare</a> | <a href="conversion.html?lang=kazakh" class="lien">kazakh</a> | <a class="lien" href="conversion.html?lang=macedonien">macédonien</a> 
-| <a href="conversion.html?lang=mongol" class="lien">mongol</a> | <a href="conversion.html?lang=ouzbek" class="lien">ouzbek</a> | <a class="lien" href="conversion.html?lang=russe">russe</a> | <a class="lien" href="conversion.html?lang=serbe">serbe</a> 
-| <a href="conversion.html?lang=tadjik" class="lien">tadjik</a> | <a href="conversion.html?lang=turkmen" class="lien">turkmen</a> | <a href="conversion.html?lang=ukrainien" class="lien">ukrainien</a> </p>
-<p><a class="lien" href="conversion.html?lang=grec">grec ancien</a> | <a class="lien" href="conversion.html?lang=grec_moderne">grec moderne</a> </p>
-<p><a class="lien" href="conversion.html?lang=armenien">arménien</a> | <a class="lien" href="conversion.html?lang=georgien">géorgien</a> | <a class="lien" href="conversion.html?lang=mingrelien">mingrélien</a>  | <a class="lien" href="conversion.html?lang=albanais">albanais</a> </p>
-<p><a href="conversion.html?lang=hiragana" class="lien">japonais hiragana</a> | <a href="conversion.html?lang=katakana" class="lien">katakana</a> </p>
-<p><a href="conversion.html?lang=coreen" class="lien">coréen (hangeul-latin)</a> </p>
-<p><a href="conversion.html" class="lien">arabe</a> | <a class="lien" href="conversion.html?lang=amharique">amharique</a> </p>
-<p><a href="conversion.html?lang=yiddish" class="lien">yiddish</a> </p>
-<p><a href="conversion.html?lang=kurde" class="lien">kurde (arabe-latin)</a> </p>
-<p><a href="conversion.html?lang=sanskrit" class="lien">sanskrit (devanāgarī-latin)</a> | <a class="lien" href="conversion.html?lang=meitei">meitei</a> | <a class="lien" href="conversion.html?lang=avestique">avestique</a></p>
-<p><a href="conversion.html?lang=ol_chiki" class="lien">santali (ol chiki-latin)</a> </p>
-<p><a href="conversion.html?lang=tsalagi" class="lien">cherokee (tsalagi-latin)</a> | <a href="conversion.html?lang=adlam" class="lien">peul (adlam-latin)</a> </p>
-<p><a class="lien" href="conversion.html?lang=inuktitut">inuktitut</a> | <a class="lien" href="conversion.html?lang=nunavik">nunavik</a></p>
-<br>
-<p><a href="conversion.html?lang=pinyin" class="lien">chinois pinyin chiffres &#x2194; accents</a> </p>
-<p><a href="conversion.html?lang=chinois" class="lien">chinois caractères simplifiés &#x2194; traditionnels</a> </p>
-<p><a href="conversion.html?lang=nushu" class="lien">nüshu</a>  | <a href="conversion.html?lang=yi" class="lien">yi</a> <a title="août 2026" class="new" href="nouveautes.html">NOUVEAU</a> </p>
-<br>
+</section>
 
-<p><a href="conversion.html?lang=braille" class="lien">braille</a></p>
+<section class="reveal" aria-labelledby="quiz-section-title">
+<h2 id="quiz-section-title" class="st">Test en ligne</h2>
+<div class="akuma-quiz-grid">
+  <a class="akuma-quick-card" href="test.html?lang=arabe"><span class="akuma-quick-glyph" lang="ar">ع</span><span class="akuma-quick-label">Quiz alphabet arabe</span></a>
+  <a class="akuma-quick-card" href="test.html?lang=cyrillique"><span class="akuma-quick-glyph">Ж</span><span class="akuma-quick-label">Quiz cyrillique</span></a>
+  <a class="akuma-quick-card" href="test.html?lang=hebreu"><span class="akuma-quick-glyph">א</span><span class="akuma-quick-label">Quiz hébreu</span></a>
+  <a class="akuma-quick-card" href="test.html?lang=grec"><span class="akuma-quick-glyph">Ω</span><span class="akuma-quick-label">Quiz alphabet grec</span></a>
+  <a class="akuma-quick-card" href="test.html?lang=hiragana"><span class="akuma-quick-glyph">あ</span><span class="akuma-quick-label">Quiz hiragana</span></a>
+  <a class="akuma-quick-card" href="test.html?lang=katakana"><span class="akuma-quick-glyph">ア</span><span class="akuma-quick-label">Quiz katakana</span></a>
+  <a class="akuma-quick-card" href="test.html?lang=hangul"><span class="akuma-quick-glyph">한</span><span class="akuma-quick-label">Quiz hangeul</span></a>
+  <a class="akuma-quick-card" href="test.html?lang=devanagari"><span class="akuma-quick-glyph">अ</span><span class="akuma-quick-label">Quiz devanāgarī</span></a>
 </div>
+</section>
 
-<h2 class="st">Test en ligne </h2>
+<section class="reveal" aria-label="Outils complémentaires">
+<div class="akuma-feature-grid">
+  <a class="akuma-feature-card" href="dictionnaire.html">
+    <span class="akuma-feature-title" data-fr="Dictionnaires →" data-en="Dictionaries →">Dictionnaires &#x2192;</span>
+    <span class="akuma-feature-desc" data-fr="Racines, audio, lexique personnel & import JSON" data-en="Roots, audio, custom words & JSON import/export">Racines, audio, lexique personnel &amp; import JSON</span>
+  </a>
+  <a class="akuma-feature-card" href="alphabet.html">
+    <span class="akuma-feature-title" data-fr="Alphabets →" data-en="Alphabets →">Alphabets &#x2192;</span>
+    <span class="akuma-feature-desc" data-fr="Graphie des lettres dans un mot & prononciation audio" data-en="Letter shapes in words & audio pronunciation">Graphie des lettres dans un mot &amp; prononciation audio</span>
+  </a>
+  <a class="akuma-feature-card" href="unicode.html">
+    <span class="akuma-feature-title" data-fr="Inspecteur Unicode →" data-en="Unicode Inspector →">Inspecteur Unicode &#x2192;</span>
+    <span class="akuma-feature-desc" data-fr="Codepoints U+XXXX, octets UTF-8 et entités HTML" data-en="U+XXXX codepoints, UTF-8 bytes, and HTML entities">Codepoints U+XXXX, octets UTF-8 et entités HTML</span>
+  </a>
+  <a class="akuma-feature-card" href="calendrier-romain.html">
+    <span class="akuma-feature-title" data-fr="Calendrier romain →" data-en="Roman Calendar →">Calendrier romain &#x2192;</span>
+    <span class="akuma-feature-desc" data-fr="Conversion instantanée des dates romaines" data-en="Instant Roman date conversion">Conversion instantanée des dates romaines</span>
+  </a>
+  <a class="akuma-feature-card" href="calculatrice.html">
+    <span class="akuma-feature-title" data-fr="Calculatrice en ligne →" data-en="Online Calculator →">Calculatrice en ligne &#x2192;</span>
+    <span class="akuma-feature-desc" data-fr="Calculs rapides directement dans la page" data-en="Fast calculations right inside the page">Calculs rapides directement dans la page</span>
+  </a>
+</div>
+</section>
+</div>
+</main>
 
-<p class="pp">Pour apprendre à reconnaître les lettres &amp; caractères&#x202F;: </p>
-<p class="pa"><a href="test.html?lang=grec" class="lien">grec</a> | <a href="test.html?lang=arabe" class="lien">arabe</a> | <a href="test.html?lang=hiragana" class="lien">hiragana (japonais)</a> | <a href="test.html?lang=devanagari" class="lien">devanāgarī (sanskrit)</a> </p>
+<dialog id="akuma-guide-dialog" class="akuma-dialog" aria-labelledby="guide-dialog-title">
+  <div class="akuma-dialog-head">
+    <h2 id="guide-dialog-title" data-fr="Guide rapide Akumalang" data-en="Akumalang Quick Guide">Guide rapide Akumalang</h2>
+    <button type="button" class="effb" id="close-guide-dialog" aria-label="Fermer la fenêtre">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="akuma-dialog-body">
+    <p data-fr="Naviguez instantanément entre plus de 240 claviers, convertisseurs et outils linguistiques sans rechargement de page." data-en="Switch seamlessly between 240+ virtual keyboards, script converters, and language tools without leaving the page.">Naviguez instantanément entre plus de 240 claviers, convertisseurs et outils linguistiques sans rechargement de page.</p>
+    <ul>
+      <li data-fr="Recherchez une langue dans la barre ci-dessus ou utilisez les onglets de catégories." data-en="Search any script in the search bar above or filter by category tabs.">Recherchez une langue dans la barre ci-dessus ou utilisez les onglets de catégories.</li>
+      <li data-fr="Sur le clavier arabe, tapez directement en latin (ex : H, S, t', =a) pour obtenir les caractères et voyelles." data-en="On the Arabic keyboard, type Latin shortcuts (e.g. H, S, t', =a) for instant transliteration.">Sur le clavier arabe, tapez directement en latin (ex&#x202F;: H, S, t', =a) pour obtenir les caractères et voyelles.</li>
+      <li data-fr="Basculez entre le thème clair et sombre ou FR/EN à tout moment depuis l'en-tête." data-en="Switch between light/dark themes or FR/EN UI language anytime from the sticky header.">Basculez entre le thème clair et sombre ou FR/EN à tout moment depuis l'en-tête.</li>
+    </ul>
+  </div>
+</dialog>
 
-<div class="espb"></div>
-<p class="pp"><span class="ji">&#x2192;</span> <a href="dictionnaire.html">dictionnaires</a> dans toutes les langues </p>
-<p class="pp"><span class="ji">&#x2192;</span> <a href="alphabet.html">alphabets</a> dans toutes les langues </p>
-<p class="pp"><span class="ji">&#x2192;</span> <a href="calendrier-romain.html">calendrier romain</a>&#x202F;: conversion de dates <a title="septembre 2026" class="new" href="nouveautes.html">NOUVEAU</a> </p>
-<p class="pp"><span class="ji">&#x2192;</span> <a href="calculatrice.html">calculatrice en ligne</a> </p>
-
-
-<div class="espb"></div>
 <footer id="akuma-footer"></footer>
 
 <script src="js/layout.js"></script>
 <script src="js/mode.js"></script>
 <script src="js/keyboards.js"></script>
+<script src="js/features.js"></script>
+<script src="js/views-kb.js"></script>
+<script src="js/views-tools.js"></script>
+<script src="js/app.js"></script>
 <script>
 (function () {
   const champ = document.getElementById('champ-recherche');
   const conteneur = document.getElementById('liste-resultats');
   const clearBtn = document.getElementById('clear-search');
+  const searchWrap = document.querySelector('.pa-index');
 
   const EXTRA_ITEMS = [
     { title: 'Clavier arabe', url: 'arabe.html' },
-    { title: 'Clavier arabe coranique', url: 'clavier-coranique.html' },
     { title: 'Clavier arabe translittéré', url: 'clavier-latin.html' },
+    { title: 'Clavier alphabet arabe étendu', url: 'clavier-alphabet-arabe.html' },
     { title: 'Conversion arabe ↔ latin', url: 'conversion.html' },
+    { title: 'Conversion Arabizi (3, 7, 5) ↔ Arabe', url: 'conversion.html?lang=arabizi' },
     { title: 'Conversion majuscules ↔ minuscules', url: 'conversion-casse.html' },
     { title: 'Conversion en morse', url: 'morse.html' },
+    { title: 'Inspecteur Unicode & Codepoints', url: 'unicode.html' },
     { title: 'Dictionnaire arabe', url: 'dictionnaire.html' },
     { title: 'Alphabet arabe', url: 'alphabet.html' },
     { title: 'Test lettres arabes', url: 'test.html?lang=arabe' },
-    { title: 'Coran en ligne', url: 'coran.html' },
     { title: 'Calendrier romain', url: 'calendrier-romain.html' },
     { title: 'Calculatrice en ligne', url: 'calculatrice.html' }
   ];
 
   function normaliser(txt) {
-    return txt.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[-–—]/g, ' ');
+    return txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-–—]/g, ' ');
+  }
+
+  function closeSearchResults() {
+    conteneur.innerHTML = '';
+    conteneur.hidden = true;
   }
 
   function runSearch() {
     const q = normaliser(champ.value.trim());
     conteneur.innerHTML = '';
-    if (q.length < 2) return;
+    if (q.length < 2) {
+      conteneur.hidden = true;
+      return;
+    }
 
     const kbItems = window.AKUMALANG_KEYBOARDS.CATALOG.map(([slug, label]) => ({
       title: label,
@@ -404,8 +521,11 @@
       return true;
     }).slice(0, 20);
 
+    conteneur.hidden = false;
+
     if (matches.length === 0) {
       const p = document.createElement('p');
+      p.className = 'akuma-search-empty';
       p.textContent = document.documentElement.lang === 'en' ? 'No results found.' : 'Aucun résultat.';
       conteneur.appendChild(p);
       return;
@@ -422,11 +542,93 @@
   }
 
   champ.addEventListener('input', runSearch);
+  champ.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeSearchResults();
+    }
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (searchWrap && !searchWrap.contains(e.target)) {
+      closeSearchResults();
+    }
+  });
   clearBtn.addEventListener('click', () => {
     champ.value = '';
-    conteneur.innerHTML = '';
+    closeSearchResults();
     champ.focus();
   });
+
+  // Accessible category filter tabs for Alphabets grid
+  const tablist = document.getElementById('kb-category-tabs');
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  const gridItems = document.querySelectorAll('.col-kb p');
+  const countBadge = document.getElementById('kb-filter-count');
+  const CAT_RULES = {
+    arabic: /(arabe|persan|ourdou|pachto|sorani|sindhi|cachemiri|ouïghour|ottoman|ajami|jawi|shahmukhi|arebica|khowar|torwali)/i,
+    cyrillic: /(cyrillique|russe|ukrainien|bulgare|serbe|biélorusse|macédonien|mongol|tadjik|kirghize|kazakh|ossète|ingouche|tchétchène|bashkir|tatar|turkmène)/i,
+    asia: /(chinois|japonais|coréen|hiragana|katakana|hindi|sanskrit|bengali|tamoul|thaï|khmer|lao|birman|tibétain|télougou|kannada|malayalam|goujarati|marathi|népalais|panjabi|singhalais|vietnamien|cantonais|wu)/i,
+    ancient: /(hiéroglyphe|runes|gotique|étrusque|phénicien|araméen|syriaque|copte|ogham|glagolitique|avestique|anatolien|babylon|nabatéen|palmyr|samaritain|lycien|lydien|linéaire|chypriote|orkhon|brahmi|brāhmī|kawi|tangoute|mandéen|vieux)/i
+  };
+
+  function activateTab(tab, moveFocus) {
+    tabs.forEach((t) => {
+      const selected = t === tab;
+      t.classList.toggle('active', selected);
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    });
+    if (moveFocus) tab.focus();
+    const cat = tab.getAttribute('data-cat');
+    let visibleCount = 0;
+    gridItems.forEach((p) => {
+      const show = cat === 'all' || CAT_RULES[cat].test(p.textContent || '');
+      p.hidden = !show;
+      if (show) visibleCount += 1;
+    });
+    if (countBadge) {
+      countBadge.textContent = String(visibleCount);
+    }
+  }
+
+  tablist.addEventListener('keydown', (e) => {
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx === -1) return;
+    const map = {
+      ArrowRight: (idx + 1) % tabs.length,
+      ArrowLeft: (idx - 1 + tabs.length) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1
+    };
+    if (map[e.key] !== undefined) {
+      e.preventDefault();
+      activateTab(tabs[map[e.key]], true);
+    }
+  });
+
+  tabs.forEach((tab) => tab.addEventListener('click', () => activateTab(tab, false)));
+  activateTab(tabs[0], false);
+
+  // Native <dialog> quick guide modal with focus restoration
+  const guideTrigger = document.getElementById('open-guide-dialog');
+  const guideDialog = document.getElementById('akuma-guide-dialog');
+  const guideClose = document.getElementById('close-guide-dialog');
+  if (guideTrigger && guideDialog) {
+    let lastFocused = null;
+    guideTrigger.addEventListener('click', () => {
+      lastFocused = document.activeElement;
+      if (typeof guideDialog.showModal === 'function') {
+        guideDialog.showModal();
+        guideClose?.focus();
+      }
+    });
+    guideClose?.addEventListener('click', () => guideDialog.close());
+    guideDialog.addEventListener('click', (e) => {
+      if (e.target === guideDialog) guideDialog.close('backdrop');
+    });
+    guideDialog.addEventListener('close', () => {
+      lastFocused?.focus?.();
+    });
+  }
 })();
 </script>
 </body>

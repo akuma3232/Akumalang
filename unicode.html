@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspecteur Unicode • Akumalang</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link href="css/akumalang.css" rel="stylesheet">
+</head>
+<body>
+<header id="akuma-header" data-title-fr="Inspecteur Unicode" data-title-en="Unicode Inspector" data-crumb-fr="unicode" data-crumb-en="unicode"></header>
+
+<main id="main-content">
+  <div id="spa-view"></div>
+</main>
+
+<footer id="akuma-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/mode.js"></script>
+<script src="js/features.js"></script>
+<script src="js/views-tools.js"></script>
+<script>
+(function () {
+  var root = document.getElementById('spa-view');
+  if (root && window.AKUMALANG_TOOL_VIEWS) {
+    window.AKUMALANG_TOOL_VIEWS.unicode(root, new URLSearchParams(window.location.search));
+  }
+})();
+</script>
+</body>
+</html>

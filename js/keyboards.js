@@ -40,13 +40,12 @@
     coptic: 'Ⲁ Ⲃ Ⲅ Ⲇ Ⲉ Ⲋ Ⲍ Ⲏ Ⲑ Ⲓ Ⲕ Ⲗ Ⲙ Ⲛ Ⲝ Ⲟ Ⲡ Ⲣ Ⲥ Ⲧ Ⲩ Ⲫ Ⲭ Ⲯ Ⲱ Ϣ Ϥ Ϧ Ϩ Ϫ Ϭ Ϯ',
     latinTranslit: 'ā ī ū ē ō ʾ ʿ ḥ ḫ ẖ ṣ ḍ ṭ ẓ ṯ ḏ š ǧ ġ ẗ Ā Ī Ū Ḥ Ṣ Ḍ Ṭ Ẓ Š Ǧ Ġ Ṯ Ḏ',
     braille: '⠁ ⠃ ⠉ ⠙ ⠑ ⠋ ⠛ ⠓ ⠊ ⠚ ⠅ ⠇ ⠍ ⠝ ⠕ ⠏ ⠟ ⠗ ⠎ ⠞ ⠥ ⠧ ⠺ ⠭ ⠽ ⠵ ⠼ ⠄ ⠤ ⠂ ⠆ ⠒ ⠲ ⠢ ⠖ ⠦ ⠔ ⠴',
-    emoji: '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😜 🤪 🤨 🧐 🤓 😎 🤩 🥳 👍 👎 👏 🙌 🤝 🙏 ❤️ 🧡 💛 💚 💙 💜 ✨ 🔥 ⭐ ✅ ❌ 🌍 📚 🕌 🌙'
+    emoji: '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😜 🤪 🤨 🧐 🤓 😎 🤩 🥳 👍 👎 👏 🙌 🤝 🙏 ❤️ 🧡 💛 💚 💙 💜 ✨ 🔥 ⭐ ✅ ❌ 🌍 📚 💻 🌙'
   };
 
   // Explicit mapping for specialized pages and script groups
   const SPECIAL_URLS = {
     'arabe': 'arabe.html',
-    'arabe_coranique': 'clavier-coranique.html',
     'arabe_latin': 'clavier-latin.html',
     'arabe_alphabet': 'clavier-alphabet-arabe.html'
   };
@@ -145,7 +144,6 @@
     ['anatolien', 'anatolien (hiéroglyphes)'],
     ['english', 'anglais (ancien)'],
     ['arabe', 'arabe'],
-    ['arabe_coranique', 'arabe coranique'],
     ['arabe_latin', 'arabe (latin)'],
     ['arabique_nord', 'arabique (nord)'],
     ['arabique_sud', 'arabique (sud)'],
@@ -299,6 +297,7 @@
     ['ouzbek', 'ouzbek'],
     ['ouzbek_latin', 'ouzbek (latin)'],
     ['pashto', 'pachto'],
+    ['palmyre', 'palmyrénien'],
     ['gurmukhi', 'panjabi'],
     ['shahmukhi', 'panjabi (arabe)'],
     ['persan', 'persan'],
@@ -439,6 +438,7 @@
     }
   };
 
+  window.populateAkumalangSelect = populateKeyboardSelect;
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', populateKeyboardSelect);
   } else {
