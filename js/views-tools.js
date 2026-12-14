@@ -47,7 +47,6 @@
               '<textarea id="bar1" rows="5" class="cadr akuma-field-box"></textarea>' +
               '<div class="akuma-field-actions">' +
                 '<button type="button" class="bf bf-primary" onclick="copy1()" data-i18n="copy">copier</button>' +
-                '<button type="button" class="bf" id="conv-speak-1" title="Écouter">🔊</button>' +
               '</div>' +
             '</div>' +
             '<div class="akuma-field-col">' +
@@ -162,11 +161,6 @@
       });
       select.addEventListener('change', applyConfig);
 
-      document.getElementById('conv-speak-1').addEventListener('click', () => {
-        const cfg = TABLES[select.value] || TABLES.arabe;
-        const txt = select.value === 'arabizi' ? bar2.value : bar1.value;
-        window.AKUMALANG_FEATURES?.speakText(txt, cfg.speechLang || 'ar-SA');
-      });
       document.getElementById('conv-share-btn').addEventListener('click', () => {
         window.AKUMALANG_FEATURES?.copyShareLink('conversion.html?lang=' + encodeURIComponent(select.value), bar1.value);
       });
@@ -362,7 +356,7 @@
             '<label for="dict-search" class="sr-only" data-fr="Mot, racine ou traduction" data-en="Word, root, or translation">Mot, racine ou traduction</label>' +
             '<input type="search" id="dict-search" class="akuma-input" placeholder="Ex : سلام, كتاب, salām, livre...">' +
             '<p id="dict-count" class="akuma-meta-line" aria-live="polite"></p>' +
-            '<div class="akuma-table-wrap"><table class="akuma-table"><thead><tr><th scope="col">Arabe</th><th scope="col">Audio</th><th scope="col">Translittération</th><th scope="col">Racine</th><th scope="col">Français</th><th scope="col">Anglais</th><th scope="col">Action</th></tr></thead><tbody id="dict-body"></tbody></table></div>' +
+            '<div class="akuma-table-wrap"><table class="akuma-table"><thead><tr><th scope="col">Arabe</th><th scope="col">Translittération</th><th scope="col">Racine</th><th scope="col">Français</th><th scope="col">Anglais</th><th scope="col">Action</th></tr></thead><tbody id="dict-body"></tbody></table></div>' +
             '<div id="dict-empty" class="akuma-empty-state" hidden>' +
               '<p data-fr="Aucune entrée correspondante." data-en="No matching entries found.">Aucune entrée correspondante.</p>' +
               '<button type="button" class="bf" id="dict-reset-btn" data-fr="Afficher tout le lexique" data-en="Show all entries">Afficher tout le lexique</button>' +
@@ -423,15 +417,11 @@
           const row = document.createElement('tr');
           row.innerHTML =
             '<td class="ar-cell" lang="ar">' + esc(ar) + '</td>' +
-            '<td><button type="button" class="akuma-copy-cell dict-tts" aria-label="Écouter ' + esc(tr) + '">🔊</button></td>' +
             '<td>' + esc(tr) + '</td>' +
             '<td class="ar-cell ar-cell-sm" lang="ar">' + esc(rt) + '</td>' +
             '<td>' + esc(fr) + '</td>' +
             '<td>' + esc(en) + '</td>' +
             '<td>' + (customIdx >= 0 ? '<button type="button" class="effb dict-del" data-idx="' + customIdx + '" aria-label="Supprimer">✕</button>' : '<span class="akuma-meta-line">—</span>') + '</td>';
-          row.querySelector('.dict-tts').addEventListener('click', () => {
-            window.AKUMALANG_FEATURES?.speakText(ar, 'ar-SA');
-          });
           const del = row.querySelector('.dict-del');
           if (del) {
             del.addEventListener('click', () => {
@@ -510,9 +500,9 @@
       root.innerHTML =
         '<div class="page-wrap"><section class="akuma-card" aria-labelledby="alpha-heading">' +
           '<h2 id="alpha-heading" class="akuma-section-title" data-fr="Les 28 lettres de l\'alphabet arabe" data-en="The 28 Arabic Alphabet Letters">Les 28 lettres de l\'alphabet arabe</h2>' +
-          '<p class="akuma-lead" data-fr="Formes selon la position dans le mot. Cliquez sur une lettre pour la copier ou sur 🔊 pour l\'écouter." data-en="Contextual shapes in a word. Click any letter to copy or 🔊 to hear it.">Formes selon la position dans le mot. Cliquez sur une lettre pour la copier ou sur 🔊 pour l\'écouter.</p>' +
+          '<p class="akuma-lead" data-fr="Formes selon la position dans le mot. Cliquez sur une lettre pour la copier." data-en="Contextual shapes in a word. Click any isolated letter to copy it.">Formes selon la position dans le mot. Cliquez sur une lettre pour la copier.</p>' +
           '<div id="copymes" role="status" aria-live="polite" aria-atomic="true" data-i18n="copiedMsg">Copié dans le presse-papier</div>' +
-          '<div class="akuma-table-wrap"><table class="akuma-table"><thead><tr><th scope="col">Nom</th><th scope="col">Audio</th><th scope="col">Translitt.</th><th scope="col">Isolée</th><th scope="col">Initiale</th><th scope="col">Médiane</th><th scope="col">Finale</th><th scope="col">Prononciation</th></tr></thead><tbody id="alpha-body"></tbody></table></div>' +
+          '<div class="akuma-table-wrap"><table class="akuma-table"><thead><tr><th scope="col">Nom</th><th scope="col">Translitt.</th><th scope="col">Isolée</th><th scope="col">Initiale</th><th scope="col">Médiane</th><th scope="col">Finale</th><th scope="col">Prononciation</th></tr></thead><tbody id="alpha-body"></tbody></table></div>' +
         '</section></div>';
 
       const letters = [
@@ -538,16 +528,12 @@
         const row = document.createElement('tr');
         row.innerHTML =
           '<td><strong>' + name + '</strong></td>' +
-          '<td><button type="button" class="akuma-copy-cell alpha-tts" aria-label="Écouter ' + name + '">🔊</button></td>' +
           '<td>' + tr + '</td>' +
           '<td class="ar-cell" lang="ar"><button type="button" class="akuma-copy-cell alpha-copy" aria-label="Copier ' + name + ' (' + iso + ')">' + iso + '</button></td>' +
           '<td class="ar-cell" lang="ar">' + ini + '</td>' +
           '<td class="ar-cell" lang="ar">' + med + '</td>' +
           '<td class="ar-cell" lang="ar">' + fin + '</td>' +
           '<td class="akuma-cell-left">' + pron + '</td>';
-        row.querySelector('.alpha-tts').addEventListener('click', () => {
-          window.AKUMALANG_FEATURES?.speakText(iso, 'ar-SA');
-        });
         row.querySelector('.alpha-copy').addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(iso);
@@ -590,7 +576,6 @@
           '<div id="quiz-stage">' +
             '<div id="quiz-letter" class="quiz-letter" aria-live="polite"></div>' +
             '<p id="quiz-form" class="akuma-meta-line"></p>' +
-            '<div class="akuma-quiz-audio"><button type="button" class="bf" id="quiz-speak-btn">🔊 Écouter</button></div>' +
             '<div id="quiz-options" class="quiz-options"></div>' +
             '<div id="flashcard-controls" class="quiz-options" hidden>' +
               '<button type="button" class="bf bf-primary" id="flash-flip-btn">Révéler la réponse</button>' +
@@ -703,10 +688,6 @@
           });
         }
       }
-
-      document.getElementById('quiz-speak-btn').addEventListener('click', () => {
-        window.AKUMALANG_FEATURES?.speakText(letterEl.textContent, activeSet.speech || 'ar-SA');
-      });
 
       flipBtn.addEventListener('click', () => {
         feedbackEl.className = 'akuma-quiz-feedback is-success';
@@ -948,7 +929,6 @@
               '<li><strong>Favoris épinglés &amp; claviers récents</strong> — épinglez vos claviers favoris (☆ / ★) et retrouvez vos accès récents dès l’accueil.</li>' +
               '<li><strong>Sauvegarde automatique des brouillons &amp; historique</strong> — votre saisie reste mémorisée par clavier et les textes copiés restent accessibles dans l’historique.</li>' +
               '<li><strong>Contrôles bidirectionnels (RTL/LTR) &amp; marques Unicode</strong> — bascule RTL/LTR et insertion directe des marques RLM, LRM, ZWJ et ZWNJ.</li>' +
-              '<li><strong>Prononciation vocale (Web Speech)</strong> — bouton 🔊 Écouter sur les claviers, le dictionnaire, l’alphabet et les tests.</li>' +
               '<li><strong>Inspecteur de formes arabes en direct</strong> — visualisation immédiate des formes isolée, initiale, médiane et finale du mot en cours de frappe.</li>' +
               '<li><strong>Convertisseur Arabizi (3, 7, 5) ↔ Arabe</strong> — conversion bidirectionnelle sur <a href="conversion.html?lang=arabizi">conversion Arabizi</a>.</li>' +
               '<li><strong>Inspecteur Unicode &amp; Codepoints</strong> — analyse U+XXXX, octets UTF-8, bloc Unicode et entités HTML sur <a href="unicode.html">Inspecteur Unicode</a>.</li>' +

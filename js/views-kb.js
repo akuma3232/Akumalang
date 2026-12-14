@@ -1,29 +1,6 @@
-// Akumalang — SPA Keyboard Views (BiDi, Pin, Drafts, History, TTS, Shape Inspector, Share)
+// Akumalang — SPA Keyboard Views (BiDi, Pin, Drafts, History, Shape Inspector, Share)
 
 (function () {
-  function inferSpeechLang(slug, langAttr) {
-    if (langAttr === 'ar' || slug === 'arabe' || slug === 'arabe_alphabet') return 'ar-SA';
-    const s = (slug || '').toLowerCase();
-    if (s.includes('persan')) return 'fa-IR';
-    if (s.includes('ourdou')) return 'ur-PK';
-    if (s.includes('russe')) return 'ru-RU';
-    if (s.includes('ukrainien')) return 'uk-UA';
-    if (s.includes('grec')) return 'el-GR';
-    if (s.includes('hebreu')) return 'he-IL';
-    if (s.includes('japon') || s === 'hiragana' || s === 'katakana') return 'ja-JP';
-    if (s.includes('hangeul') || s.includes('coreen')) return 'ko-KR';
-    if (s.includes('chinois') || s === 'wu' || s === 'cantonais') return 'zh-CN';
-    if (s.includes('hindi') || s.includes('sanskrit')) return 'hi-IN';
-    if (s.includes('turc')) return 'tr-TR';
-    if (s.includes('allemand')) return 'de-DE';
-    if (s.includes('espagnol')) return 'es-ES';
-    if (s.includes('italien')) return 'it-IT';
-    if (s.includes('portugais')) return 'pt-PT';
-    if (s.includes('polski') || s.includes('polonais')) return 'pl-PL';
-    if (s.includes('francais')) return 'fr-FR';
-    return 'en-US';
-  }
-
   function renderSubnav(linksHtml) {
     return (
       '<nav class="akuma-subnav" aria-label="Navigation clavier">' +
@@ -79,7 +56,6 @@
         shapeHtml +
         '<div class="akuma-toolbar" role="toolbar" aria-label="Actions du clavier">' +
           '<button type="button" class="bf bf-primary" onclick="copy()" data-i18n="copy">copier</button>' +
-          '<button type="button" class="bf" id="btn-speak-kb" title="Lire à voix haute">🔊 <span data-i18n="listen">écouter</span></button>' +
           '<button type="button" class="bf" id="btn-history-kb" title="Historique de saisie">🕘 <span data-i18n="history">historique</span></button>' +
           '<button type="button" class="bf" id="btn-share-kb" title="Copier un lien avec votre texte">🔗 <span data-i18n="share">partager</span></button>' +
           '<button type="button" class="bf" id="btn-unicode-kb" title="Analyser les codes Unicode">U+ Unicode</button>' +
@@ -107,7 +83,6 @@
 
     const routeUrl = opts.routeUrl;
     const label = opts.label;
-    const speechLang = inferSpeechLang(opts.slug, opts.lang);
     const isEn = document.documentElement.lang === 'en';
 
     feat.recordRecent(routeUrl, label);
@@ -172,8 +147,7 @@
       });
     });
 
-    // TTS, History, Share, Unicode
-    document.getElementById('btn-speak-kb')?.addEventListener('click', () => feat.speakText(bar.value, speechLang));
+    // History, Share, Unicode
     document.getElementById('btn-history-kb')?.addEventListener('click', () => feat.openHistoryDialog('bar'));
     document.getElementById('btn-share-kb')?.addEventListener('click', () => feat.copyShareLink(routeUrl, bar.value));
     document.getElementById('btn-unicode-kb')?.addEventListener('click', () => {

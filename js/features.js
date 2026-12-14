@@ -1,5 +1,5 @@
 // Akumalang — Power Features: Command Palette (Ctrl+K), Pins & Recents,
-// Draft Auto-Save, Snippet History, Web Speech TTS, Arabic Shape Inspector, Share Links
+// Draft Auto-Save, Snippet History, Arabic Shape Inspector, Share Links
 
 (function () {
   const PINS_KEY = 'akuma_pins_v1';
@@ -213,29 +213,6 @@
     }
     dlg.addEventListener('close', () => opener?.focus?.(), { once: true });
     if (typeof dlg.showModal === 'function') dlg.showModal();
-  }
-
-  // ---- Web Speech Pronunciation ----
-  function speakText(text, langCode) {
-    const clean = (text || '').replace(/\u200b/g, '').trim();
-    const isEn = document.documentElement.lang === 'en';
-    if (!clean) {
-      showStatusToast(isEn ? 'Nothing to read aloud yet.' : 'Saisissez du texte avant d’écouter.');
-      return;
-    }
-    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-      showStatusToast(isEn ? 'Speech synthesis is not supported by this browser.' : 'La synthèse vocale n’est pas disponible sur ce navigateur.');
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      const utt = new SpeechSynthesisUtterance(clean);
-      utt.lang = langCode || 'ar-SA';
-      utt.rate = 0.92;
-      window.speechSynthesis.speak(utt);
-    } catch (e) {
-      showStatusToast(isEn ? 'Unable to play speech.' : 'Lecture vocale indisponible.');
-    }
   }
 
   // ---- Live Arabic Word-Shape Inspector ----
@@ -465,7 +442,6 @@
     loadDraft,
     saveHistorySnippet,
     openHistoryDialog,
-    speakText,
     renderArabicShapeInspector,
     copyShareLink,
     openCommandPalette,
